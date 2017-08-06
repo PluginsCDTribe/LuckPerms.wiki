@@ -40,17 +40,17 @@ LuckPerms 插件将前缀和后缀转换成权限节点来存储。你可能会�
 对于元数据来说所使用的系统也相似，元数据组合 `favourite-color = red` ，转换成权限就是：`"meta.favourite-color.red"`.
 
 ## 前缀和后缀的优先级是怎么工作的
-Prefixes and suffixes can be inherited in the same way as permissions. This means that LuckPerms needs to determine which prefix/suffix to actually use for a player, when it gets requested.
+前缀和后缀和权限一样，也能够继承。这意味着LuckPerms插件需要决定，当需要显示前缀或后缀时，真正为玩家显示哪一个。
 
-When another plugin asks for a Users prefix/suffix, LuckPerms will:
-* Collect all of the prefixes/suffixes the user has and inherits together
-* Sorts them according to their weight, where a higher weight number = a higher priority
-* Then selects the prefix/suffix with the highest weight to go on to represent the player.
+当另外一款插件请求玩家的前缀或后缀时，LuckPerms插件会：
+* 收集玩家的所有前缀与后缀，包括继承的
+* 根据他们的优先级来进行分类，高的优先级数值代表高的优先级
+* 然后决定出最高优先级的前缀或后缀来为玩家展示
 
-If two entries with the same weight are found, the one closest to the user is used first. Closest meaning the one that was discovered first by the plugin when searching the inheritance tree for data.
+如果发现了两个相同优先级的前缀或后缀的话，最接近于用户的那一个会被使用，接近的意思就是插件在搜索继承数据时最先找到的那一个。
 
-## How do I actually set prefixes and suffixes for a user
-For example, if I want people in the admin group to have the "&c[Admin] " prefix, and people in the mod group to have the "&d[Mod] " prefix, I would run:
+## 我怎么为玩家设置前缀或后缀
+举个例子，如果我想让admin权限组的玩家拥有 "&c[Admin] " 前缀，在mod权限组的玩家拥有 "&d[Mod] " 前缀的话，我需要运行：
 
 * /lp creategroup admin
 * /lp creategroup mod
@@ -58,21 +58,25 @@ For example, if I want people in the admin group to have the "&c[Admin] " prefix
 * /lp group admin meta addprefix 100 "&c[Admin] "
 * /lp group mod meta addprefix 90 "&d[Mod] "
 
-If I then decided I wanted to change admins prefix to use the "&4" color, to remove the previously set value, I'd run:
+然后如果我决定想要将admin用户组的称号改为使用 "&4" 这个颜色代码的话，要想删除之前设定的值，我需要运行：
 * /lp group admin meta removeprefix 100
 
-This would remove all prefixes set to admin with a weight of 100. I could then re-set the new prefix value.
+这会将所有设定给admin权限组的，优先级为100的前缀全部移除，然后我就能重新设置新的前缀值了。
 
-The command usage for setting prefixes/suffixes temporarily follows the same format as the commands for adding temporary permissions, or parent groups.
+对于临时设定用户前缀或后缀的方法和增加临时权限或临时权限组的方法差不多。
 
-The full command usages can be found [**here**](https://github.com/lucko/LuckPerms/wiki/Command-Usage#meta---lp-user-user-meta---lp-group-group-meta-). The commands for adding and removing meta are also documented there.
+所有的权限使用方法可以在[**权限使用页面**](https://github.com/lucko/LuckPerms/wiki/Command-Usage#meta---lp-user-user-meta---lp-group-group-meta-)找到。增加和移除元数据的方法也列在了那里。
 
-## How do I see the prefixes/suffixes a user or group has
-The easiest way to debug issues with prefixes/suffixes is to use the info command.
+## 我怎么查看一位玩家或一个用户组所有的前缀或后缀
+解决前缀或后缀相关问题最简单的方式就是使用info命令。
 
-For example: `/lp user Luck meta info`. This will list all of the prefixes, suffixes and meta a user has and inherits, and will order the entries by weight, so you can easily see which values are being applied.
+举个例子： `/lp user Luck meta info`。这会将用户所有的前缀，后缀和元数据，以及继承的相关信息列举出来。
 
-Another useful command is the general user info command: `/lp user Luck info`. If the player is online on the server, this will show you which of their prefixes is currently being provided to plugins looking to read data from LuckPerms.
+按照优先级来排序，所以你就能很清楚的看到目前应用的值是哪一个。
+
+另外一条有趣的命令就是玩家的全局信息命令： `/lp user Luck info`。
+
+如果玩家在服务器上在线的话，这会直接给你展示所提供给要读取LuckPerms信息的插件的前缀或后缀。
 
 ## Displaying prefixes and suffixes
 As mentioned earlier, LuckPerms does not handle any of the chat formatting for you. You will need to install an external plugin to do it for you.
