@@ -1,73 +1,73 @@
-LuckPerms provides a command to help perform bulk permission modifications with ease. This command should be used with care, as it can easily corrupt or break your setup if used in the wrong way.
+LuckPerms 提供了一个命令来帮助执行大量的权限编辑，这个命令应该小心使用，因为很容易破坏你的所有信息。
 
-It may be wise to take a backup of your permission data before using the command, either by making a copy of your database / files, or by using the export command.
+在执行这个命令之前做一个备份可能是个明智的选择，或者是给你的数据库做个备份，或者使用 export 命令。
 
-The commands design is basically stripped back SQL syntax. This means the data passed into the command can be converted directly to an SQL query, or used to modify data in YAML or JSON storage files. Those who have experience with SQL may find it easier to write queries directly into their database server instead of using this command.
+命令的设计基于 SQL 格式，这意味着命令可以直接转换为一条 SQL 查询语句，或者在 YAML 或者 JSON 文本编辑。那些对 SQL 语句有经验的人可能会发现在数据库服务器直接写入查询比使用命令更简单。
 
-These commands are **only available from the console**. This is because they have the potential to cause a great deal of damage to your servers data. You are asked to type a confirmation code before the action is processed, in order to prevent users from "sudoing" the console and gaining access to these commands.
+这些命令**只能在控制台使用**。这是因为这些命令可能会对你的服务器造成极大的伤害。在执行之前，你会被要求输入一个确认码，用于防止 "sudo" 来通过这些命令获得权限。
 
-The command usage is as follows...
+命令用法如下...
 
 ## `/lp bulkupdate <data type> <action> [action field] [action value] [constraint...]`
 
-A bit daunting at first, I know. To break it down...
+一开始有点令人害怕，我知道，拆开来看...
 
-| Argument | Description |
+| 参数 | 描述 |
 |----------|-------------|
-| `data type` | the type of data being changed. (can be "all", "users" or "groups") |
-| `action` | the action to perform on the data. (can be "update" or "delete") |
-| `action field` | the field to act upon. only required for update actions. (can be "permission", "server" or "world") |
-| `action value` | the value to replace with. only required for update actions |
-| `constraint` | the constraints required for the update |
+| `data type` | 更改的数据 (可以是 "all", "users" 或者 "groups") |
+| `action` | 对数据执行的操作 (可以是 "update" 或者 "delete") |
+| `action field` | 只可用于 update 操作 (可以是 "permission", "server" 或 "world") |
+| `action value` | 替换的值，只可用于 update 操作 |
+| `constraint` | update 的约束 |
 
-The `data type` is the simple bit. It simply tells LuckPerms what data should be affected by the update. Either just users, just groups, or users and groups.
+`data type` 是最简单的，只是简单的告诉了 LuckPerms 这个操作应该影响什么数据。
 
-The `action` is what will be done to the data. It can either be "update" or "delete". Delete simply means that any records which match the constraints will be deleted. Update will replace any values that match with another value.
+`action` 是对数据执行的操作。可以是 "update" 或 "delete"。delete 就是简单的删除满足约束的所有的记录。Update 将会将原来的值替换为新的值。
 
-The `action field` and `action value` arguments are optional because they only apply to the "update" action. The field is what will be updated, and the value is the replacement value for the field.
+`action field` 和 `action value` 参数是可选的，因为只对 update 有效。field 是用来更新的东西，而 value 是用来替换的东西。
 
-The `constraints` argument relates to the limitations of the update. Only the permissions (or entries) which match the constraints will be affected.
+`constraints` 参数与 update 的限制有关，只有权限（或者条目）匹配约束才会被影响。
 
-### Constraints
-Constraints are split into 3 parts. The `field`, the `comparison` and the `value`.
+### 约束
+约束分为 3 部分，`field`, `comparison` 和 `value`。
 
-The available `fields` are `permission`, `server` and `world`. Permission is just the permission node being stored in the file (remember that everything, even group memberships and prefixes are stored as permissions "under the hood"). The server and world fields relate to the server/world where the permission will apply. They are set to "global" if the permission doesn't have a value for either of them.
+可用的 `fields` 是 `permission`, `server` 和 `world`。权限就只是存储在文件中的权限节点（记住甚至组的关系和前缀都是存储在前缀的）。server 和 world 与 permission 应用的世界和服务器有关。如果权限没有他们的值，那么就是全局。
 
-The `value` part of the constraint is just the expected value of the field, with respect to the comparison being used.
+`value` 部分的约束是需要的 field，用于比较。
 
-There are 4 different comparisons available.
+有四种比较的方式。
 
-| Comparison Symbol | Comparison Name | Description |
+| 比较符号          | 比较的名称      | 描述        |
 |-------------------|-----------------|-------------|
-| `==`              | Equal to        | If the two values are the same. (ignores case) |
-| `!=`              | Not equal to    | If the two values are not the same. (ignores case) |
-| `~~`              | Similar to      | If the two values are "similar". Uses SQL's `LIKE` syntax. |
-| `!~`              | Not similar to  | If the two values are not "similar". Uses SQL's `LIKE` syntax. |
+| `==`              | 等于        | 两个值相同（忽略大小写） |
+| `!=`              | 不等于    | 两个值不相同（忽略大小写） |
+| `~~`              | 相似      | 两个值相似，与SQL的 `LIKE` 关键字相同 |
+| `!~`              | 不相似  | 两个值不相似，与SQL的 `LIKE` 关键字相同 |
 
-More information about the syntax used by "similar" can be found [here](https://www.w3schools.com/sql/sql_like.asp) and [here](https://www.tutorialspoint.com/sql/sql-like-clause.htm).
+更多的有关相似的信息可以在[这里](https://www.w3schools.com/sql/sql_like.asp)和[这里](https://www.tutorialspoint.com/sql/sql-like-clause.htm)找到。
 
-The basic idea is that:
-* `%` - The percent sign represents zero, one, or multiple characters
-* `_` - The underscore represents a single character
+基础的大概是这样的：
+* `%` - 百分号代表 0 到多个字符
+* `_` - 下划线代表一个字符
 
-##### Some examples
-* `server ~~ hub_` will match server values "hub1", "hub2", "hub3" etc
-* `permission !~ group.%` will match any permission which isn't a group
-* `world == nether` will match world values exactly equal to "nether"
+##### 一些示例
+* `server ~~ hub_` 匹配 "hub1", "hub2", "hub3" 等
+* `permission !~ group.%` 匹配任何不以 group 开头的权限
+* `world == nether` 匹配世界名为 nether
 
-When constraints are defined in commands, the entire constraint must be wrapped with `" "` quotes.
+当在命令中使用约束，必须使用 `" "` 引号包围。
 
-### Command Examples
+### 命令示例
 #### `/lp bulkupdate all update permission group.mod "permission == group.moderator"`
-Will update all entries, and replace any occurrence of the "group.moderator" permission with "group.mod". (effectively renaming the group)
+更新所有的条目，替换所有的 "group.moderator" 为 "group.mod"（效率重命名）。
 
 #### `/lp bulkupdate user delete "server ~~ hub%" "world == nether"`
-Will delete any permission assigned to a user where the server starts with "hub" and the world is equal to "nether".
+删除任何分配给以 "hub" 开头的服务器，并且世界是 "nether" 的玩家的权限。
 
 #### `/lp bulkupdate all delete "permission == essentials.fly"`
-Will delete any permission entry where the permission is equal to "essentials.fly"
+删除所有 "essentials.fly" 的权限
 
 #### `/lp bulkupdate all update server global "server == factions"`
-Will change any server entries from "factions" to "global"
+更改所有服务器 "factions" 条目为 "global"。
 
-Hopefully you get the idea. If you're unsure about how to form a command for an update you want to apply, feel free to contact me using the means detailed on the wiki homepage.
+希望你理解了这个意思，如果你不确定如何构建一个你想要应用的命令，请随意使用 Wiki 主界面的联系方式联系我。
