@@ -352,7 +352,7 @@ ___
 清除玩家的权限，继承组和元数据。
 
 ___
-### Group   (/lp group \<group\> ...)
+### 组   (/lp group \<group\> ...)
 ___
 #### `/lp group <group> info`  
 **权限**: luckperms.group.info  
@@ -409,7 +409,7 @@ ___
 创建一个组的不同名称的拷贝。
 
 ___
-### Permission   (/lp user \<user\> permission ... | /lp group \<group\> permission ...)
+### 权限   (/lp user \<user\> permission ... | /lp group \<group\> permission ...)
 ___
 #### `/lp user/group <user|group> permission info`  
 **权限**: luckperms.user.permission.info 或 luckperms.group.permission.info  
@@ -474,7 +474,7 @@ ___
 
 ___
 
-### Parent   (/lp user \<user\> parent ... | /lp group \<group\> parent ...)
+### 继承组   (/lp user \<user\> parent ... | /lp group \<group\> parent ...)
 ___
 #### `/lp user/group <user|group> parent info`  
 **权限**: luckperms.user.parent.info or luckperms.group.parent.info  
@@ -525,253 +525,253 @@ ___
 * `<duration>` - 组的过期时间
 * `[context...]` - 添加组的上下文
 
-Adds a parent to a user/group temporarily. Duration should either be a time period, or a unix timestamp when the permission will expire. e.g. "3d13h45m" will set the permission to expire in 3 days, 13 hours and 45 minutes time. "1482694200" will set the permission to expire at 7:30PM on 25th December 2016.
+给一个玩家/组添加临时继承组。持续时间应为时间段或者一个标准的 Unix 时间戳，比如 "3d13h45m" 将会设置权限在 3 天, 13 小时 45 分钟后过期。"1482694200" 会设置过期时间为 7:30PM 于 25th December 2016。
 
 ___
 #### `/lp user/group <user|group> parent removetemp`  
 **权限**: luckperms.user.parent.removetemp or luckperms.group.parent.removetemp  
 **参数**:  
-* `<group>` - the group to remove
-* `[context...]` - the contexts to add remove group in
+* `<group>` - 移除的组
+* `[context...]` - 移除的组的上下文
 
-Removes a tempoary parent from the user/group.
+移除一个用户/组的临时继承组。
 
 ___
 #### `/lp user/group <user|group> parent clear`  
 **权限**: luckperms.user.parent.clear or luckperms.group.parent.clear  
 **参数**:  
-* `[context...]` - the contexts to filter by
+* `[context...]` - 用于过滤的上下文
 
-Removes all parents.
+移除所有继承组。
 
 ___
 #### `/lp user/group <user|group> parent cleartrack`  
 **权限**: luckperms.user.parent.cleartrack or luckperms.group.parent.cleartrack  
 **参数**:  
-* `<track>` - the track to remove on
-* `[context...]` - the contexts to filter by
+* `<track>` - 移除的路线
+* `[context...]` - 用于过滤的上下文
 
-Removes all parents from the user/group on a given track.
+移除指定路线的玩家/组的所有继承组。
 
 ___
 
-### Meta   (/lp user \<user\> meta ... | /lp group \<group\> meta ...)
+### 元数据   (/lp user \<user\> meta ... | /lp group \<group\> meta ...)
 ___
 #### `/lp user/group <user|group> meta info`  
 **权限**: luckperms.user.meta.info or luckperms.group.meta.info  
-Displays a list of a user/group's inherited meta (options), prefixes and suffixes.
+显示用户/组的继承元数据，前缀和后缀。
 
 ___
 #### `/lp user/group <user|group> meta set`  
 **权限**: luckperms.user.meta.set or luckperms.group.meta.set  
 **参数**:  
-* `<key>` - the key to set
-* `<value>` - the value to set the key to
-* `[context...]` - the contexts to set the meta in
+* `<key>` - 设置的键值
+* `<value>` - 设置的键值的值
+* `[context...]` - 设置的元数据的上下文
 
-Sets a meta key value pair for a user/group. These values can be read and modified by other plugins using Vault or the Sponge Permissions API.
+设置用户/组的键值对元数据，这些值可以用于读取并且可以通过其他使用 Vault 或者 Sponge Permissions API 的插件更改。
 
 ___
 #### `/lp user/group <user|group> meta unset`  
 **权限**: luckperms.user.meta.unset or luckperms.group.meta.unset  
 **参数**:  
-* `<key>` - the key to unset
-* `[context...]` - the contexts to unset the meta in
+* `<key>` - 取消设置的键
+* `[context...]` - 取消设置的元数据的上下文
 
-Unsets a meta key value pair for a user/group.
+取消设置一个用户或组的元数据键值。
 
 ___
 #### `/lp user/group <user|group> meta settemp`  
 **权限**: luckperms.user.meta.settemp or luckperms.group.meta.settemp  
 **参数**:  
-* `<key>` - the key to set
-* `<value>` - the value to set the key to
-* `<duration>` - the duration until the meta will expire
-* `[context...]` - the contexts to set the meta in
+* `<key>` - 设置的键值
+* `<value>` - 设置的键的值
+* `<duration>` - 元数据过期的时间
+* `[context...]` - 设置的元数据的上下文
 
-Sets a temporary meta key value pair for a user/group. Duration should either be a time period, or a unix timestamp when the permission will expire. e.g. "3d13h45m" will set the permission to expire in 3 days, 13 hours and 45 minutes time. "1482694200" will set the permission to expire at 7:30PM on 25th December 2016.
+给一个玩家/组设置临时元数据键值，提供 false 值将会否定这个权限。持续时间应为时间段或者一个标准的 Unix 时间戳，比如 "3d13h45m" 将会设置权限在 3 天, 13 小时 45 分钟后过期。"1482694200" 会设置过期时间为 7:30PM 于 25th December 2016。
 
 ___
 #### `/lp user/group <user|group> meta unsettemp`  
 **权限**: luckperms.user.meta.unsettemp or luckperms.group.meta.unsettemp  
 **参数**:  
-* `<key>` - the key to unset
-* `[context...]` - the contexts to unset the meta in
+* `<key>` - 取消设置的键
+* `[context...]` - 取消设置的元数据的上下文
 
-Unsets a temporary meta key value pair for a user/group.
+取消设置一个用户或组的临时元数据。
 
 ___
 #### `/lp user/group <user|group> meta addprefix`  
 **权限**: luckperms.user.meta.addprefix or luckperms.group.meta.addprefix  
 **参数**:  
-* `<priority>` - the priority to add the prefix at
-* `<prefix>` - the actual prefix string
-* `[context...]` - the contexts to add the prefix in
+* `<priority>` - 添加前缀的优先度
+* `<prefix>` - 实际的前缀字符串
+* `[context...]` - 添加前缀的上下文
 
-Adds a prefix to a user/group. You can wrap the prefix in " " quotes to escape spaces. 
+给一个玩家/组设置前缀，使用 " " 来添加空格。
 
 ___
 #### `/lp user/group <user|group> meta addsuffix`  
 **权限**: luckperms.user.meta.addsuffix or luckperms.group.meta.addsuffix  
 **参数**:  
-* `<priority>` - the priority to add the suffix at
-* `<suffix>` - the actual suffix string
-* `[context...]` - the contexts to add the suffix in
+* `<priority>` - 添加后缀的优先度
+* `<suffix>` - 实际的后缀字符串
+* `[context...]` - 添加后缀的上下文
 
-Adds a suffix to a user/group. You can wrap the suffix in " " quotes to escape spaces. 
+给一个玩家/组设置后缀，使用 " " 来添加空格。
 
 ___
 #### `/lp user/group <user|group> meta removeprefix`  
 **权限**: luckperms.user.meta.removeprefix or luckperms.group.meta.removeprefix  
 **参数**:  
-* `<priority>` - the priority to remove the prefix at
-* `[prefix]` - the actual prefix string
-* `[context...]` - the contexts to remove the prefix in
+* `<priority>` - 移除前缀的优先度
+* `<prefix>` - 实际的前缀字符串
+* `[context...]` - 添加前缀的上下文
 
-Removes a prefix from a user/group. You can wrap the prefix in " " quotes to escape spaces.
+给一个玩家/组移除前缀，使用 " " 来添加空格。
 
 ___
 #### `/lp user/group <user|group> meta removesuffix`  
 **权限**: luckperms.user.meta.removesuffix or luckperms.group.meta.removesuffix  
 **参数**:  
-* `<priority>` - the priority to remove the suffix at
-* `[suffix]` - the actual suffix string
-* `[context...]` - the contexts to remove the suffix in
+* `<priority>` - 移除后缀的优先度
+* `<suffix>` - 实际的后缀字符串
+* `[context...]` - 添加后缀的上下文
 
-Removes a suffix from a user/group. You can wrap the suffix in " " quotes to escape spaces.
+给一个玩家/组移除后缀，使用 " " 来添加空格。
 
 ___
 #### `/lp user/group <user|group> meta addtempprefix`  
 **权限**: luckperms.user.meta.addtempprefix or luckperms.group.meta.addtempprefix  
 **参数**:  
-* `<priority>` - the priority to add the prefix at
-* `<prefix>` - the actual prefix string
-* `<duration>` - the duration until the prefix will expire
-* `[context...]` - the contexts to add the prefix in
+* `<priority>` - 添加前缀的优先度
+* `<prefix>` - 实际的前缀字符串
+* `<duration>` - 前缀过期的时间
+* `[context...]` - 添加前缀的上下文
 
-Adds a prefix to a user/group temporarily. You can wrap the prefix in " " quotes to escape spaces. Duration should either be a time period, or a unix timestamp when the permission will expire. e.g. "3d13h45m" will set the permission to expire in 3 days, 13 hours and 45 minutes time. "1482694200" will set the permission to expire at 7:30PM on 25th December 2016.
+给一个玩家/组设置临时前缀，提供 false 值将会否定这个权限。持续时间应为时间段或者一个标准的 Unix 时间戳，比如 "3d13h45m" 将会设置权限在 3 天, 13 小时 45 分钟后过期。"1482694200" 会设置过期时间为 7:30PM 于 25th December 2016。
 
 ___
 #### `/lp user/group <user|group> meta addtempsuffix`  
 **权限**: luckperms.user.meta.addtempsuffix or luckperms.group.meta.addtempsuffix  
 **参数**:  
-* `<priority>` - the priority to add the suffix at
-* `<suffix>` - the actual suffix string
-* `<duration>` - the duration until the suffix will expire
-* `[context...]` - the contexts to add the suffix in
+* `<priority>` - 添加后缀的优先度
+* `<suffix>` - 实际的后缀字符串
+* `<duration>` - 后缀过期的时间
+* `[context...]` - 添加后缀的上下文
 
-Adds a suffix to a user/group temporarily. You can wrap the suffix in " " quotes to escape spaces. Duration should either be a time period, or a unix timestamp when the permission will expire. e.g. "3d13h45m" will set the permission to expire in 3 days, 13 hours and 45 minutes time. "1482694200" will set the permission to expire at 7:30PM on 25th December 2016.
+给一个玩家/组设置临时后缀，提供 false 值将会否定这个权限。持续时间应为时间段或者一个标准的 Unix 时间戳，比如 "3d13h45m" 将会设置权限在 3 天, 13 小时 45 分钟后过期。"1482694200" 会设置过期时间为 7:30PM 于 25th December 2016。
 
 ___
 #### `/lp user/group <user|group> meta removetempprefix`  
 **权限**: luckperms.user.meta.removetempprefix or luckperms.group.meta.removetempprefix  
 **参数**:  
-* `<priority>` - the priority to remove the prefix at
-* `[prefix]` - the actual prefix string
-* `[context...]` - the contexts to remove the prefix in
+* `<priority>` - 移除前缀的优先度
+* `<prefix>` - 实际的前缀字符串
+* `[context...]` - 添加前缀的上下文
 
-Removes a tempoary prefix from a user/group. You can wrap the prefix in " " quotes to escape spaces.
+给一个玩家/组移除临时前缀，使用 " " 来添加空格。
 
 ___
 #### `/lp user/group <user|group> meta removetempsuffix`  
 **权限**: luckperms.user.meta.removetempsuffix or luckperms.group.meta.removetempsuffix  
 **参数**:  
-* `<priority>` - the priority to remove the suffix at
-* `[suffix]` - the actual suffix string
-* `[context...]` - the contexts to remove the suffix in
+* `<priority>` - 移除后缀的优先度
+* `<suffix>` - 实际的后缀字符串
+* `[context...]` - 添加后缀的上下文
 
-Removes a temporary suffix from a user/group. You can wrap the suffix in " " quotes to escape spaces.
+给一个玩家/组移除临时后前缀，使用 " " 来添加空格。
 
 ___
 #### `/lp user/group <user|group> meta clear`  
 **权限**: luckperms.user.meta.clear or luckperms.group.meta.clear  
 **参数**:  
-* `[context...]` - the contexts to filter by
+* `[context...]` - 用于过滤的上下文
 
-Removes all meta/prefixes/suffixes.
+移除所有的元数据，前后缀。
 
 ___
 
-### Track   (/lp track \<track\> ...)
+### 路线   (/lp track \<track\> ...)
 ___
 #### `/lp track <track> info`  
 **权限**: luckperms.track.info  
-Displays the groups in the track.
+显示路线中的组。
 
 ___
 #### `/lp track <track> append`  
 **权限**: luckperms.track.info  
 **参数**:  
-* `<group>` - the group to add
+* `<group>` - 添加的组
 
-Adds a group onto the end of the track.
+在路线结尾追加一个组。
 
 ___
 #### `/lp track <track> insert`  
 **权限**: luckperms.track.insert  
 **参数**:  
-* `<group>` - the group to insert
-* `<position>` - the position to insert the group at
+* `<group>` - 插入的组
+* `<position>` - 插入的组的位置
 
-Inserts a group into a specific position within this track. A position of 1 would place it at the start of the track.
+在指定的路线的位置插入一个组，为 1 的位置将会是路径的开始。
 
 ___
 #### `/lp track <track> remove`  
 **权限**: luckperms.track.remove  
 **参数**:  
-* `<group>` - the group to remove
+* `<group>` - 移除的组
 
-Removes a group from the track.
+从路线移除一个组。
 
 ___
 #### `/lp track <track> clear`  
 **权限**: luckperms.track.clear  
-Removes all groups from the track.
+移除路线中的所有的组。
 
 ___
 #### `/lp track <track> rename`  
 **权限**: luckperms.track.rename  
 **参数**:  
-* `<new name>` - the new name for the track
+* `<new name>` - 路线的新名称
 
-Changes a track's name.
+更改路线的名称。
 
 ___
 #### `/lp track <track> clone`  
 **权限**: luckperms.track.clone  
 **参数**:  
-* `<new name>` - the name of the clone
+* `<new name>` - 拷贝的名称
 
-Makes an exact copy of the track under a different name.
+创建路线的不同名称的拷贝。
 
 ___
 
-### Log   (/lp log ...)
+### 日志   (/lp log ...)
 ___
 #### `/lp log recent`  
 **权限**: luckperms.log.recent  
 **参数**:  
-* `[user]` - the name/uuid of the user to filter by
-* `[page]` - the page number to view
+* `[user]` - 用于过滤的名称、UUID
+* `[page]` - 查看的页数
 
-Shows a list of recent actions.
+显示最近的动作。
 
 ___
 #### `/lp log search`  
 **权限**: luckperms.log.search  
 **参数**:  
-* `<query>` - the query to search for
-* `[page]` - the page number to view
+* `<query>` - 查询的查询
+* `[page]` - 查看的页数
 
-Searches for log entries matching the given query.
+搜索匹配查询的所有日志条目。
 
 ___
 #### `/lp log notify`  
 **权限**: luckperms.log.notify  
 **参数**:  
-* `[on|off]` - whether to enable or disable
+* `[on|off]` - 是否开启
 
-Toggles log notifications for the sender executing the command.
+开关向发送者发送提醒的功能。
 
 ___
 #### `/lp log export`  
@@ -779,47 +779,47 @@ ___
 **参数**:  
 * `<file>` - the file to export to
 
-Exports the log to a list of commands, recognisable by the "/lp import" command. This feature should rarely be used, and use of "/lp export" is reccomended instead.
+将日志导出为一列命令，可以被 "/lp import" 命令识别，这个特性应该尽量不使用，推荐使用 "/lp export" 命令。
 
 ___
 #### `/lp log userhistory`  
 **权限**: luckperms.log.userhistory  
 **参数**:  
-* `<user>` - the user to search for
-* `[page]` - the page number to view
+* `<user>` - 搜索的玩家
+* `[page]` - 查看的页数
 
-Searches for log entries acting upon the given user.
+搜索有关给出玩家的日志。
 
 ___
 #### `/lp log grouphistory`  
 **权限**: luckperms.log.grouphistory  
 **参数**:  
-* `<group>` - the group to search for
-* `[page]` - the page number to view
+* `<group>` - 搜索的组
+* `[page]` - 查看的页数
 
-Searches for log entries acting upon the given group.
+搜索有关给出组的日志。
 
 ___
 #### `/lp log trackhistory`  
 **权限**: luckperms.log.trackhistory  
 **参数**:  
-* `<track>` - the track to search for
-* `[page]` - the page number to view
+* `<track>` - 搜索的路线
+* `[page]` - 查看的页数
 
-Searches for log entries acting upon the given track.
+搜索有关给出路线的日志。
 
 ___
 
-# Command Permissions
+# 指令权限
 
-**注意**: You can use wildcards to grant users access to a selection of commands.
+**注意**: 你可以使用通配符
 * **All commands** - luckperms.*
 * **All user commands** - luckperms.user.*
 * **All group commands** - luckperms.group.*
 * **All track commands** - luckperms.track.*
 * **All log commands** - luckperms.log.*
 
-### General
+### 基础
 *  luckperms.sync
 *  luckperms.info
 *  luckperms.verbose
@@ -837,7 +837,7 @@ ___
 *  luckperms.deletetrack
 *  luckperms.listtracks
 
-### User
+### 用户
 *  luckperms.user.info
 *  luckperms.user.permission.info
 *  luckperms.user.permission.set
@@ -874,7 +874,7 @@ ___
 *  luckperms.user.demote
 *  luckperms.user.clear
 
-### Group
+### 组
 *  luckperms.group.info
 *  luckperms.group.permission.info
 *  luckperms.group.permission.set
@@ -912,7 +912,7 @@ ___
 *  luckperms.group.rename
 *  luckperms.group.clone
 
-### Track
+### 路线
 *  luckperms.track.info
 *  luckperms.track.append
 *  luckperms.track.insert
@@ -921,7 +921,7 @@ ___
 *  luckperms.track.rename
 *  luckperms.track.clone
 
-### Log
+### 日志
 *  luckperms.log.recent
 *  luckperms.log.search
 *  luckperms.log.notify
