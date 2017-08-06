@@ -17,7 +17,7 @@
 * [**Instant Updates**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Instant-Update-Propagation)
 * [**切换存储 & 备份**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Switching-storage-types)
 * [**权限组路线**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Tracks)
-* [**Prefixes, Suffixes & Meta**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Prefixes,-Suffixes-&-Meta)
+* [**前缀，后缀与元数据**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Prefixes,-Suffixes-&-Meta)
 * [**Prefix & Suffix Stacking**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Prefix-&-Suffix-Stacking)
 * [**Advanced Setup**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Advanced-Setup)
 * [**默认组**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Default-Groups)
