@@ -18,28 +18,30 @@
 | `paste`  | 与“off”的作用相同，但是会将最先的500个结果上传到一个网页上，然后提供给你一个链接。 |
 
 #### 筛选器
-The filter is an expression used to match permission entries, and ignore entries you don't need. It could just be a player name, or much more advanced.
+筛选器是用来匹配权限节点的工具，它会过滤掉你不需要的权限。它可以筛选玩家名，或更高级的东西。
 
-A filter string will match the start of the permission being checked, or the users full name. You can use `&` (and), `|` (or), and `!` (not / negate) to setup expressions. Parenthesis `(  )` are also supported.
+筛选器输入的字符能够匹配所有带有该字符的权限的开头，或是玩家的全名。
 
-##### Some examples
-* `Luck & (essentials | worldedit)` - Matches any checks made against "Luck" that start with "essentials" or "worldedit"
-* `Luck & !anticheat` - Matches any checks made against "Luck" that do not start with "anticheat"
-* `anticheat & !anticheat.check` - Matches checks on all users starting with "anticheat" but not starting with "anticheat.check"
+你可以使用 `&` （表示 和）， `|` （表示 或）， 和 `!` （表示 非）来设置筛选文本，输入时也支持使用小括号 `(  )` 。
 
-## Example
-I ran `/lp verbose record Luck & minecraft`, which enabled the system, and made it match any checks against "Luck" that start with "minecraft".
+##### 一些使用示例
+* `Luck & (essentials | worldedit)` —— 会匹配玩家“Luck”的所有以“essentials”或“worldedit”开头的权限检查
+* `Luck & !anticheat` —— 会匹配玩家“Luck”所有不以“anticheat”为开头的权限检查
+* `anticheat & !anticheat.check` —— 会匹配所有玩家以“anticheat”开头，但不是 "anticheat.check" 权限的权限检查
 
-I then ran the `/help` command (to generate some permission checks), followed by `/lp verbose paste`.
+## 示例
+我使用了指令 `/lp verbose record Luck & minecraft`，这打开了权限检查系统，然后会检查 "Luck" 玩家所有以 "minecraft" 开头的权限。
 
-The plugin then uploaded the results, and returned this link. [`https://git.io/vDUba`](https://git.io/vDUba)
+然后我使用了 `/help` 命令（来让服务器对我进行权限检查），然后我输入了 `/lp verbose paste`。
 
-If you take a look at the link, you'll see the results of the check. 😄 
+然后插件就会将检查的结果上传，然后返回了这个链接。[`https://git.io/vDUba`](https://git.io/vDUba)
 
-Under metadata, you can see some data about the check. You'll notice that `Count: 58 / 72`. This means that during the checking period, 72 permissions were checked, and 58 matched the filter. The results of each of those checks are also shown.
+如果你点开这个链接看看的话，你会看到检查的结果的。 😄 
 
+在Metadata数据信息下面，你会看到一些有关于检查的数据。
 
+你可以注意到 `Count: 58 / 72`，这就是说在这段检查期间，共检查了72条权限，其中58条符合你设定的筛选器。
 
-
+那些满足筛选器的检查结果已经列出来了。
 
 
