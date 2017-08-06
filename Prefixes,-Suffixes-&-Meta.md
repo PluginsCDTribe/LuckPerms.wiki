@@ -28,18 +28,18 @@ username-color: blue
 
 有时，提供这些设置的权限插件也能够直接在游戏中应用这些值。但是这对于LuckPerms来说不是它能做到的任务，你需要安装另一款额外的插件来在游戏聊天中应用，关于这点我们稍后详述。
 
-## How do prefixes/suffixes/meta get stored
-Prefixes and suffixes in LuckPerms are converted and stored as permission nodes. You'll notice that when you add a prefix or suffix to a user/group, that a new entry will appear in their permissions data which relates to the value you set. Why do it this way? Well, it makes things much easier from a programming point of view to have everything stored in the same place, and in similar formats. It also means you can easily manipulate prefix and suffix data in the same way you do for permissions.
+## 前缀/后缀/元数据是怎么存储的
+LuckPerms 插件将前缀和后缀转换成权限节点来存储。你可能会注意到当你给一位用户或一个权限组添加权限的恶化，他们的权限信息中会多出一条跟你设置的值相同的权限数据。为什么要这样做呢？好的，从编程的角度来说，让所有东西都储存在一个地方，用相同的格式，这样做更简单。这也意味着你能够简单的更改前缀和后缀，就像你改权限的方式一样。
 
-Prefixes and suffixes are split up into two parts
-* **Weight** - this is just a number which determines the priority of the prefix/suffix. A higher number = a higher weight and a higher priority. 
-* **Value** - what the actual value of the prefix is.
+前缀和后缀分成了两部分
+* **Weight** —— 这是决定着前缀和后缀优先级的数值，较大的数代表着较大的优先级。
+* **Value** —— 这是真正的前缀的值。
 
-A prefix of "[Admin] ", set with a weight of 100 translates into the permission: `"prefix.100.[Admin] "`.
+例如一个叫做 "[Admin] " 的前缀，优先级设置为100，转换成权限就是： `"prefix.100.[Admin] "`。
 
-A similar system is used for meta. A meta pair, `favourite-color = red` would translate into the permission: `"meta.favourite-color.red"`.
+对于元数据来说所使用的系统也相似，元数据组合 `favourite-color = red` ，转换成权限就是：`"meta.favourite-color.red"`.
 
-## How does prefix/suffix weight work
+## 前缀和后缀的优先级是怎么工作的
 Prefixes and suffixes can be inherited in the same way as permissions. This means that LuckPerms needs to determine which prefix/suffix to actually use for a player, when it gets requested.
 
 When another plugin asks for a Users prefix/suffix, LuckPerms will:
