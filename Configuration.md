@@ -550,12 +550,13 @@ data:
 
 ___
 ### `sync-minutes`
+此选项控制 LuckPerms 多长时间进行一次同步任务。
 This option controls how frequently LuckPerms will perform a sync task.
-
+同步任务将会刷新存储中的所有信息，保证插件使用的是最新的数据。
 A sync task will refresh all data from the storage, and ensure that the most up-to-date data is being used by the plugin.
-
+这个选项默认关闭，因为大多数的用户都是不需要这个功能的，但是如果你使用远程存储，又没有设置信息服务，那么你可能将其设置为像 3 这样的数值。
 This is disabled by default, as most users will not need it. However, if you're using a remote storage type without a messaging service setup, you may wish to set this value to something like 3.
-
+设置为 -1 来完全停用这个任务。
 Set to -1 to disable the task completely.
 
 ##### 示例
@@ -566,17 +567,22 @@ data:
 
 ___
 ### `messaging-service`
+设置信息服务。
 Settings for the messaging service.
-
+如果开启并且正确配置了，LuckPerms 可以使用消息系统来通知其他连接的服务器更改。使用命令 `/luckperms networksync` 来推送更改，使用这个服务不会存储数据，只是用于消息平台。
 If enabled and configured, LuckPerms will use the messaging system to inform other connected servers of changes. Use the command "/luckperms networksync" to push changes. Data is NOT stored using this service. It is only used as a messaging platform.
-
+如果你决定开启这个功能，你应该设置 "sync-minutes" 为 -1，因为没有必要将数据推至数据库。
 If you decide to enable this feature, you should set "sync-minutes" to -1, as there is no need for LuckPerms to poll the database for changes.
-
+可用的选项
 **Available options:**
 
+* bungee - 使用插件的 messaging channel。必须在所有的子服务器开启才能使用，并且要在 Bungee 安装 LuckPerms。
 * **`bungee`** - uses the plugin messaging channels. Must be enabled on all connected servers to work, and you need to have LP installed on your proxy.
+* lilypad - 使用 LilyPad 的 pub sub 来推送更改。你需要安装 LilyPad-Connect 插件。
 * **`lilypad`** - uses LilyPad's pub sub to push changes. You need to have the LilyPad-Connect plugin installed.
+* redis - 使用 Redis 的 pub sub 来推送更改。
 * **`redis`** - uses Redis pub sub to push changes.
+* none - 啥都没有！
 * **`none`** - nothing!
 
 ##### 示例
@@ -586,6 +592,7 @@ messaging-service: none
 
 ___
 ### `auto-push-updates`
+LuckPerms 是否应该在命令执行后自动推送更改。
 If LuckPerms should automatically push updates after a change has been made with a command.
 
 ##### 示例
@@ -595,9 +602,12 @@ auto-push-updates: true
 
 ___
 ### `redis`
+Redis的设定。
 Settings for Redis.
 
+* address - redis 使用的地址，默认使用默认端口（6379），如果你有特定的端口，请使用 `host:port`。
 * **`address`** - the host to be used for redis. Uses the standard port by default (6379). If you have a non-default port, specify it here using `host:port`.
+* password - 使用 Redis 需要的密码。留空则不使用验证。
 * **`password`** - the password to be used. Leave empty to use no authentication.
 
 ##### 示例
