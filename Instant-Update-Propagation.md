@@ -61,14 +61,14 @@ watch-files: true
 messaging-service: bungee
 ```
 
-You must have LuckPerms installed on your proxy server, and have the option above set in all configs. This option does not support multiple BungeeCord proxies, you should be using Redis in this case.
+你必须在你的代理服务器上安装LuckPerms插件，然后将上述的设置在所有配置文件中都启用。本选项不支持跨BungeeCord代理服务器传递信息，在这种情况下你应该使用Redis群组服。
 
 #### LilyPad
 ```yml
 messaging-service: lilypad
 ```
 
-You need to have the `LilyPad-Connect` plugin installed on your server.
+你需要在你的服务器上安装 `LilyPad-Connect` 插件。
 
 #### Redis
 ```yml
@@ -82,6 +82,6 @@ redis:
   password: ''
 ```
 
-You need to setup a Redis server which is accessible to your server instance. Then fill out the address and password options in the redis section.
+你需要按照你服务器的实际情况来设置你的Redis群组服相关设置，然后在redis小节填写你的服务器的地址和密码。
 
-Please ensure that appropriate firewall rules are setup to prevent unauthorised access to your Redis server.
+请确保你的防火墙设置设置地恰当，来防止你的Redis群组服拒绝访问。
