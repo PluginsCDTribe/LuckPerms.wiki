@@ -8,10 +8,9 @@ LuckPerms 遵循 Semantic 版本控制，也就是意味着一个不向后兼容
 ## 如何在项目里使用 API
 LuckPerms 的 API 包是 [`me.lucko.luckperms.api`](https://github.com/lucko/LuckPerms/tree/master/api/src/main/java/me/lucko/luckperms)
 
-我的 Nexus 服务器可以在这里找到 https://nexus.lucko.me/](https://nexus.lucko.me/，你在你的构建脚本里需要的仓库在 https://repo.lucko.me/](https://repo.lucko.me/
+我的 Nexus 服务器可以在这里找到 [https://nexus.lucko.me/](https://nexus.lucko.me/)，你在你的构建脚本里需要的仓库在 [https://repo.lucko.me/](https://repo.lucko.me/)
 
 #### 其他有用的链接
-#### Other useful links
 * [JavaDocs](https://luckperms.lucko.me/javadocs/)
 * [CI Server](https://ci.lucko.me/job/LuckPerms/)
 
