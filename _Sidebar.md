@@ -12,7 +12,7 @@
 * [**常见问题**](https://github.com/PluginsCDTribe/LuckPerms/wiki/FAQ)
 
 ### 特性
-* [**权限检查系统（Verbose）**](https://github.com/PluginsCDTribe/LuckPerms/wiki/权限检查系统（Verbose）)
+* [**权限检查系统（Verbose）**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Verbose)
 * [**Bulk Editing**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Bulk-Editing)
 * [**Instant Updates**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Instant-Update-Propagation)
 * [**切换存储 & 备份**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Switching-storage-types)
