@@ -1,6 +1,6 @@
 当输入无效的参数时，命令的使用方法将会打印在控制台/聊天中，**简单的输入 /lp 或者 /lpb** 会显示当前用户的权限能够使用的所有命令。
 
-如果输入命令后返回的只有插件版本，那么你没有权限使用任何插件，你需要使用服务器控制台来[给自己使用 LuckPerms 命令的权限](https://github.com/lucko/LuckPerms/wiki/Usage#granting-full-access-to-modify-permissions)。
+如果输入命令后返回的只有插件版本，那么你没有权限使用任何插件，你需要使用服务器控制台来[给自己使用 LuckPerms 命令的权限](https://github.com/PluginsCDTribe/LuckPerms/wiki/Usage#granting-full-access-to-modify-permissions)。
 
 ### 别名
 每个平台的可用的别名都列在下方，每个命令的效果都是一样的，所以你可以选择自己喜欢的来使用。
@@ -157,145 +157,145 @@ ___
 ___
 #### `/lp sync`  
 **权限**: luckperms.sync  
-Performs a refresh of all currently loaded data. If any changes have been made to the data in the storage, this command will update the copy on the server to include those changes. 
+刷新所有加载的数据，如果存储中有变化，那么这个命令将会将服务器的信息添加存储中的更改。
 
 ___
 #### `/lp info`  
 **权限**: luckperms.info  
-Lists some information/data about LuckPerms, including debugging output, statistics, settings, and important values from the configuration. 
+列出 LuckPerms 的一些信息/数据，包括 debug 输出，统计，设置和配置中的一些重要的值。
 
 ___
 #### `/lp verbose`  
 **权限**: luckperms.verbose  
 **参数**:  
-* `<on|record|off|paste>` - whether to enable/disable logging, or to paste the logged output
-* `[filter]` - the filter to sort the output
+* `<on|record|off|paste>` - 启用或禁用日志，或者粘贴日志输出
+* `[filter]` - 排序输出使用的过滤器
 
-Controls the LuckPerms verbose logging system. This allows you to listen for all permission checks against players on the server. Whenever a permission is checked by a plugin, the check is passed onto the verbose handler.    
+控制 LuckPerms 日志输出系统，这允许你坚挺所有对玩家的权限检查，当插件检查了玩家的权限，检查会被 verbose handler 处理。
 
-If your filters match the permission check, you will be notified.    
+如果你的过滤器匹配了权限检查，你就会被通知。
 
-`on` will enable the system, and will send you an alert in chat when the filter is matched. `record` will do the same, however you will not be notified of checks in the chat. `off` will simply disable the checking, and `paste` will upload the first 3500 results to GitHub's pastebin, and provide you with a link.    
+`on` 将会启用这个系统，并且当过滤器匹配时在聊天栏向你发送警告。`record` 会做相同的事，但是不会向你发送聊天中的警告。`off` 将会关闭这个系统，`paste` 将会把前 3500 个结果上传到 GitHub 的 pastebin，并向你提供链接。
 
-Filters match the start of permissions or the user being checked. You can use `&` (and) and `|` (or) symbols, and `!` to negate a match. Parenthesis `( )` are also supported.   
+过滤器用来匹配玩家检查到的权限的开头，你可以使用 `&`（与）和 `|`（或）符号，或者用 `!` 来否定一个匹配。`( )` 也是支持的。
 
-**For example:**    
-* `Luck & (essentials | worldedit)` - matches any checks made against my user starting with "essentials" or "worldedit"
-* `!Luck & !anticheat` - matches any checks not against my user and not starting with "anticheat"
+**例子:**    
+* `Luck & (essentials | worldedit)` - 匹配每个检查 Luck 的以 "essentials" 或 "worldedit" 开头的权限。
+* `!Luck & !anticheat` - 匹配每个对不是 Luck 的玩家的对以不是 "anticheat" 开头的权限的检查。
 * `anticheat & !anticheat.check` - matches any checks starting with "anticheat" but not starting with "anticheat.check"    
      
-More information can be found [**here**](https://github.com/lucko/LuckPerms/wiki/Verbose)
+更多的信息可以在[**这里**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Verbose)找到。
 
 ___
 #### `/lp tree`  
 **权限**: luckperms.tree  
 **参数**:  
-* `[selection]` - the root of the tree (specify `.` to include all permissions)
-* `[max level]` - how many sub branches should be returned (in other words, the width of the tree)
-* `[player]` - the name of an online player to check against
+* `[selection]` - 树的根 (指定 `.` 包含所有的权限)
+* `[max level]` - 最多返回多少子分支 (换句话说，树的宽度)
+* `[player]` - 检查的在线玩家的名称
 
-Generates a tree view of permissions registered to the server. The tree is built using data exposed to the server by plugins, and expanded over time as plugins check for permissions.
+生成注册在服务器的权限的树来查看，树由服务器中的插件的数据提供而构建，当插件检查权限时这棵树将会扩大。
 
-All arguments are optional. The default selection is `.` (just a dot, which means all), and the default max level is `5`.
+所有的参数都是可选的。默认的选择是 `.` （只是一个点，代表所有），默认的最大等级是 `5`。
 
-Selection allows you to only generate a part of the tree. For example, a selection of `luckperms.user` will only return the branch of the tree starting with "luckperms.user".
+选择允许你只生成树的一部分，比如，选择 `luckperms.user` 将只会返回树中以 `luckperms.user` 开头的分支。
 
-Max level allows you to define how many sub branches will be included. For example, if you set a max level of `2`, "luckperms.user" will be returned, but "luckperms.user.info" will not be shown.
+Max level 允许你定义最多包括的子分支，举个例子，如果你设置最大等级为 `2`，"luckperms.user" 将会被返回，但是 "luckperms.user.info" 将不会被显示。
 
 ___
 #### `/lp search`  
 **权限**: luckperms.search  
 **参数**:  
-* `<permission>` - the permission to search for
+* `<permission>` - 搜索的权限
 
-Searches all users/groups for a specific permission, and returns a paginated list of all found entries. 
+搜索所有用户/组的特定权限，返回分页的所有条目的列表。
 
 ___
 #### `/lp check`  
 **权限**: luckperms.check  
 **参数**:  
-* `<user>` - the user to check
-* `<permission>` - the permission to check for
+* `<user>` - 检查的玩家
+* `<permission>` - 检查的权限
 
-Performs a standard permission check on an online player, and returns the result. This check is equivalent to the checks performed by other plugins when checking for permissions.
+执行一个普通的对在线玩家的权限检查，返回结果，这个检查与其他插件的权限检查的结果相同。
 
 ___
 #### `/lp networksync`  
 **权限**: luckperms.sync  
-Refreshes all cached data with the storage provider, and then uses the plugins Messaging Service (if configured) to "ping" all other connected servers and request that they sync too.
+刷新所有存储提供的缓存数据，接着（如果提供了的话）使用消息服务来请求连接的其他的服务器并请求所有服务器同步。
 
 ___
 #### `/lp import`  
 **权限**: luckperms.import  
 **参数**:  
-* `<file>` - the file to import from
+* `<file>` - 导入的文件
 
-Imports data into LuckPerms from a file. The file must be a list of commands, starting with "/luckperms". This file can be generated using the export command. The file is expected to be in the plugin directory.
+从文件导入 LuckPerms 的数据，文件必须是一列命令，以 "/luckperms" 开头，这个文件可以使用 export 命令生成，文件必须在插件的目录下。
 
 ___
 #### `/lp export`  
 **权限**: luckperms.export  
 **参数**:  
-* `<file>` - the file to export to
+* `<file>` - 导出的文件
 
-Exports data from LuckPerms into a file. This file can either be used as a backup, or used to move data between LuckPerms installations. The file can be re-imported using the import command. The generated file will be in the plugin directory.
+将 LuckPerms 的数据导出到一个文件，这个文件也可以作为一个备份，或者在 LuckPerms 的安装之间转移数据。这个文件可以使用 import 命令重新导入，生成的文件在插件的目录下。
 
 ___
 #### `/lp reloadconfig`  
 **权限**: luckperms.reloadconfig  
-Reloads some values from the configuration file. Not all entries are reloaded by this command, and some require a full server reboot to take effect. (storage settings, for example)
+重载配置文件的部分值。不是所有的条目都会被这个命令重载，有些需要一次完全的服务器重启才能生效（比如存储的设置）。
 
 ___
 #### `/lp bulkupdate`  
-**权限**: **Console Only**  
-Allows you to perform a bulk modifiction to all permission data. A detailed guide on how to use this command can be found [here](https://github.com/lucko/LuckPerms/wiki/Bulk-Editing).
+**权限**: **仅控制台**  
+允许你执行一次对所有权限数据的块编辑。详细的指南可以在[这里](https://github.com/PluginsCDTribe/LuckPerms/wiki/Bulk-Editing)找到。
 
 ___
 #### `/lp migration`  
 **权限**: luckperms.migration  
-Main command used for the migration system. Allows you to import permissions data into LuckPerms from other permission plugins. More information about this feature can be found [here](https://github.com/lucko/LuckPerms/wiki/Migration).
+迁移系统使用的主命令。允许你从其他的权限插件导入权限数据，更多的关于这个特性的信息可以在[这里](https://github.com/PluginsCDTribe/LuckPerms/wiki/Migration)找到。
 
 ___
 #### `/lp creategroup`  
 **权限**: luckperms.creategroup  
 **参数**:  
-* `<name>` - the name of the group
+* `<name>` - 组的名称
 
-Creates a new group.
+创建一个新的组。
 
 ___
 #### `/lp deletegroup`  
 **权限**: luckperms.deletegroup  
 **参数**:  
-* `<name>` - the name of the group
+* `<name>` - 组的名称
 
-Permanently deletes a group.
+永久的删除一个组。
 
 ___
 #### `/lp listgroups`  
 **权限**: luckperms.listgroups  
-Displays a list of all current groups.
+显示当前的所有的组。
 
 ___
 #### `/lp createtrack`  
 **权限**: luckperms.createtrack  
 **参数**:  
-* `<name>` - the name of the track
+* `<name>` - 路线名称
 
-Creates a new track.
+创建新的路线。
 
 ___
 #### `/lp deletetrack`  
 **权限**: luckperms.deletetrack  
 **参数**:  
-* `<name>` - the name of the track
+* `<name>` - 路线的名称
 
-Permanently deletes a track.
+永久删除一个路线。
 
 ___
 #### `/lp listtracks`  
 **权限**: luckperms.listtracks  
-Displays a list of all current tracks.
+显示当前所有的路线。
 
 ___
 
@@ -303,7 +303,7 @@ ___
 ___
 #### `/lp user <user> info`  
 **权限**: luckperms.user.info  
-Displays information about a user, including their username, primary group, parents, and current contexts.
+显示Displays information about a user, including their username, primary group, parents, and current contexts.
 
 ___
 #### `/lp user <user> editor`  
