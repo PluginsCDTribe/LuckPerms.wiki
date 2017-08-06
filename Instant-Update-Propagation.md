@@ -1,59 +1,60 @@
-## Intro
-If you're running LuckPerms on multiple servers, you are likely to run into the issue at somepoint whereby you make a change on one server, but that change hasn't "propagated" to the other servers in your network yet.
+## 介绍
+如果你在群组服务器上运行LuckPerms的话，有时你会遇到这样的问题——你在一个服务器上做下了更改，但是这更改不会“传播”到你网络中的其他服务器中。
 
-This page documents ways to fix this problem.
+这一页就是教你怎么修复这个问题的。
 
-Of course, none of this is necessary if you only have one server using LuckPerms, or if your servers do not share a common storage method. (connecting to the same database)
+当然，如果你只有一个服务器运行LuckPerms插件，或是你的服务器不使用普通的储存方法（连接到一个相同的数据库）的话，你不需要看这些。
 
-## Sync Interval
-You can setup a sync interval, which will schedule a task that will repeatedly pull the latest changes from the storage.
+## 同步间隔
+你能够设置同步间隔，这会执行能够不断重复获得存储系统内的数据的任务。
 
-The default value of this option is **-1** (meaning is is disabled)
+本选项默认的值是 **-1** （也就是说默认是禁用的）
 
 ```yml
 data:
 
   ...
 
-  # This option controls how frequently LuckPerms will perform a sync task.
-  # A sync task will refresh all data from the storage, and ensure that the most up-to-date data is being used by the plugin.
-  #
-  # This is disabled by default, as most users will not need it. However, if you're using a remote storage type
-  # without a messaging service setup, you may wish to set this value to something like 3.
-  #
-  # Set to -1 to disable the task completely.
+#此选项控制 LuckPerms 多长时间进行一次同步任务。
+
+#同步任务将会刷新存储中的所有信息，保证插件使用的是最新的数据。
+
+#这个选项默认关闭，因为大多数的用户都是不需要这个功能的，但是如果你使用远程存储，又没有设置信息服务，那么你可能将其设置为像 3 这样的数值。
+
+#设置为 -1 来完全停用这个任务。
   sync-minutes: -1
 ```
 
-You can modify this value to your liking.
+你能够将这个值改成你想要的。
 
-## Watch files
-If you're using a file based storage type (JSON or YAML), then LuckPerms can listen for changes made to those data files, and automatically update when it detects that a change has been made.
+## 监视文件
+如果你使用以文件为基础的存储类型的话（JSON或YAML），LuckPerms能够监视那些数据文件的更改，然后自动检测是否做出了改变。
 
 ```yml
-# When using a file-based storage type, LuckPerms can monitor the data files for changes, and then schedule automatic
-# updates when changes are detected.
-#
-# If you don't want this to happen, set this option to false.
+#当使用基于文件的存储系统，LuckPerms将会监视数据文件的变化，并在文件变化被检测到的时候自动规划更新数据、
+
+#如果不想让这个发生，那么将此选项设置为 false。
 watch-files: true
 ```
 
-This means that you can simply edit one of the data files, and press save, and your changes will be applied to the server.
+这也就是说你只要更改一个数据文件就好了，然后按下保存按钮，然后你的更改就会被应用到整个群组服中了。
 
 ## /lp sync
-The `/lp sync` command will force the plugin to run one of the update tasks described above. The latest version of data will be loaded from the database/files.
+`/lp sync` 命令能够强制让插件执行一次上述提到的更新任务。
 
-This command can also be useful when using file storage, in order to request an update.
+能够从数据库或文件读取最新的数据信息。
 
-## Messaging Services
-Once setup, you can use the `/lp networksync` command to push changes to all other servers in the network.
+这个命令对于使用文件储存来说也是很有用的，因为它能够请求更新。
 
-#### Currently Supported
-| Service | Description | 
+## 信息传递服务
+在更改设定之后，你可以使用 `/lp networksync` 命令来让群组服中所有其他服务器应用更改。
+
+#### 当前支持
+| 服务 | 描述 | 
 |---------|-------------|
-| Bungee | Uses the plugin messaging channels to push changes around your BungeeCord network. |
-| Lilypad | Uses the LilyPad Connect Server's Pub Sub system to push changes around your LilyPad network. |
-| Redis | Uses Redis Pub Sub to push changes to all other connected servers. |
+| Bungee | 使用插件所提供的信息传递隧道来在你的BungeeCord网络中传递更改 |
+| Lilypad | 使用 LilyPad 的连接子服系统来在你的LilyPad网络中传递更改 |
+| Redis | 使用 Redis Pub Sub 来在所有连接的服务器中传递更改 |
 
 #### Bungee
 ```yml
