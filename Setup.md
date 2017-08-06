@@ -1,31 +1,38 @@
-## Initial Setup
+## 初始设置
 
-1. Download the `LuckPerms-???-x.x.x.jar` file that corresponds to your platform. You can find the latest versions [here](https://ci.lucko.me/job/LuckPerms/).
-2. Navigate to your mods/plugins directory. This is usually either `/server/plugins/` or `/server/mods/`. Then place the LuckPerms jar in this directory.
-3. Fully stop & start your server, and allow the default configuration to be generated.
-4. Fully stop your server, and open the config file. It will be located at `/plugins/LuckPerms/config.yml` or `/config/luckperms/luckperms.conf`.
-5. Read through the config file, and change the options to suit your server, especially taking note of the **Storage** settings.
-6. Start your server again.
+1. 下载适合你平台的 `LuckPerms-???-x.x.x.jar` 文件。你可以点[这里](https://ci.lucko.me/job/LuckPerms/)查看最新的版本。
+2. 打开你的 Mod 或插件所在路径，这路径通常要么是 `/server/plugins/` ，要么是 `/server/mods/`。
+然后把 LuckPerms 的 jar 文件放入文件夹中。
+3. 请完全关闭你的服务器，然后再打开，这会生成默认配置。
+4. 完全关闭你的服务器，打开配置文件。配置文件的位置在 `/plugins/LuckPerms/config.yml` 或 `/config/luckperms/luckperms.conf`。
+5. 请浏览配置文件，然后根据你的服务器修改设置，尤其是请注意存储相关设置。
+6. 再次开启你的服务器。
 
-You can change a number of settings in the config file. The file has detailed annotations that should make it clear what each option does.
+你可以更改配置文件中的很多内容，文件有很细节化的注释，每个设置的作用注释中都解释的很清楚。
 
-### Requirements
-LuckPerms has only one requirement.
 
+### 需求
+LuckPerms 插件只有一个环境需求。
 * **Java 8**
 
-The only requirement is that you must be using **Java 8**. LuckPerms will not work on older versions of Java.
+没错，唯一需求就是你必须使用 Java 8，LuckPerms 插件在旧版本的Java上不会工作。
 
-Most hosts have updated by now, but if your provider still doesn't run Java 8, ask them nicely to update.
+到目前为止很多服务器提供商都已经升级到Java 8了，但是如果你的服务器提供商没有升级的话，请温和地和他们谈谈，让他们去升级。
 
-If you control your own server, shame on you for not updating yet! The process is simple, there's tons of guides online if you're struggling to do it. It's not good to be running outdated software. :wink:
+如果你是自己租主机开服的话，你应该对你还没有升级Java感到羞愧！
+升级的过程是很简单的，如果你想升级的话网上也有大量的教程。
+使用过期的软件肯定不是好的:)
 
-### Older Bukkit versions
-If you are getting errors related to "NoSuchMethod" or "ClassNotFound", the likelihood is you're using an older Bukkit version. Before reporting it as an issue to me, please first try using the "Bukkit-Legacy" version found on the "Development Builds" download page.
+### Bukkit版本过旧
+如果你收到了类似于 "NoSuchMethod" 或 "ClassNotFound" 这类错误的话，十有八九就是你在使用较旧的Bukkit版本。
+在将它作为错误报告给我之前，请尝试使用"Development Builds"（构建版本）下载页面的"Bukkit-Legacy"（Bukkit-旧版）版本。
 
-### Switching storage type
-The default storage type for LuckPerms is a **H2 database**. All of your data will be stored inside of the `luckperms.db.mv.db` file in the LuckPerms folder. (either `/plugins/LuckPerms/` or `/luckperms/`)
+### 切换存储类型
+LuckPerms 插件所使用的默认数据存储类型是 **H2 数据库**。
+所有的数据都会储存在LuckPerms插件目录下的 `luckperms.db.mv.db` 文件之中。
+（插件目录为 `/plugins/LuckPerms/` 或 `/luckperms/`）
 
-This format is **not readable** using a standard text editor. If you want to be able to manually read/edit the LuckPerms data, then you need to switch to **YAML or JSON** storage, by modifying the options in the `config.yml` file.
+这个数据格式普通的文本编辑器是**不能读取**的。
+如果你想要手动阅读/编辑LuckPerms插件的数据的话，你就需要切换到**YAML或JSON**存储格式，更改 `config.yml` 文件中的配置选项就好了。
 
-[**Click here for more info on Storage Types**](https://github.com/lucko/LuckPerms/wiki/Choosing-a-Storage-type)
+更多相关于存储类型的有关信息请阅读[下一节](https://github.com/lucko/LuckPerms/wiki/Choosing-a-Storage-type)

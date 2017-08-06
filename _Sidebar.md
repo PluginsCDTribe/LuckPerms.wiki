@@ -2,7 +2,7 @@
 # LuckPerms
 * [**Why LuckPerms?**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Why-LuckPerms)
 ### Setup
-* [**Installation**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Setup)
+* [**安装**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Setup)
 * [**选择存储类型**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Choosing-a-Storage-type)
 * [**使用教程**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Usage)
 * [**配置文件**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Configuration)
