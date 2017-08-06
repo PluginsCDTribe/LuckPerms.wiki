@@ -299,178 +299,178 @@ ___
 
 ___
 
-### User   (/lp user \<user\> ...)
+### 用户   (/lp user \<user\> ...)
 ___
 #### `/lp user <user> info`  
 **权限**: luckperms.user.info  
-显示Displays information about a user, including their username, primary group, parents, and current contexts.
+显示一个用户的信息，包括用户名，主组，继承组，和当前的上下文。
 
 ___
 #### `/lp user <user> editor`  
 **权限**: luckperms.user.editor  
-Opens a web interface to edit permissions for the specified group. After changes are saved, a command will be given that you need to run for the changes to take effect.
+开启编辑指定的用户的权限的网页接口，当更改保存后，你将会收到一条命令，使用后使更改生效。
 
 ___
 #### `/lp user <user> switchprimarygroup`  
 **权限**: luckperms.user.switchprimarygroup  
 **参数**:  
-* `<group>` - the group to switch to
+* `<group>` - 切换的组
 
-This command allows you to change a user's primary group. If they are not already a member of the specified group, they will be added to it. This should not be used as a replacement to the "parent set" command. Their existing primary group will not be removed as a parent. (a user can have multiple parent groups)
+这个命令允许你更改用户的主组，如果他们还不是这个组的成员，他们将被添加到新的组。这不应该作为 "parent set" 命令的替代，他们的现有的主组将不会被移除，而是作为继承组（一个用户可以有多个继承组）。
 
-If `primary-group-calculation` is set to something other than "stored" in the LuckPerms config, you should use the `parent add`(#lp-usergroup-usergroup-parent-add) or `parent set`(#lp-usergroup-usergroup-parent-set) commands instead of this.
+如果 `primary-group-calculation` 选项被设置为不是 "stored" 的其他东西，你应该使用 `parent add`(#lp-usergroup-usergroup-parent-add) 或者 `parent set`(#lp-usergroup-usergroup-parent-set) 命令而不是这个命令。
 
 ___
 #### `/lp user <user> promote`  
 **权限**: luckperms.user.promote  
 **参数**:  
-* `<track>` - the track to promote along
-* `[context...]` - the contexts to promote in
+* `<track>` - 升级遵循的路线
+* `[context...]` - 升级使用的上下文
 
-This command will promote a user along a track. Firstly, the command will check to see if the user is on the track specified in the given contexts. If the user is not on the track, they will be added to the first group on the track. If they are on the track in more than one place, the command will fail. In all other cases, the user will be promoted up the track, and will be removed from the existing group. If the track action affects their primary group, that will be updated too.
+这个命令将会沿着一条路线提升玩家，命令会检查玩家在给出的上下文里是否在这个路线上，如果用户没有在这条路线，他们将会被加入这条路线的第一个组，如果玩家在这条路线上的不止一个组，命令将会执行失败。在其他情况下，玩家将会被成功提升，并将会被从现有的组移除。如果路线动作影响了用户的主组，他们也会被更新。
 
 ___
 #### `/lp user <user> demote`  
 **权限**: luckperms.user.demote  
 **参数**:  
-* `<track>` - the track to demote along
-* `[context...]` - the contexts to demote in
+* `<track>` - 降级的遵循的路线
+* `[context...]` - 降级使用的上下文
 
-This command will demote a user along a track. Firstly, the command will check to see if the user is on the track specified in the given contexts. If the user is not on the track, or on the track in more than one place, the command will fail. If not, the user will be demoted down the track, and will be removed from the existing group. If the track action affects their primary group, that will be updated too.
+这个命令将会沿着一条路线降级玩家，命令会检查玩家在给出的上下文里是否在这个路线上，如果用户没有在这条路线，或者玩家在这条路线上的不止一个组，命令将会执行失败。在其他情况下，玩家将会被成功降级，并将会被从现有的组移除。如果路线动作影响了用户的主组，他们也会被更新。
 
 ___
 #### `/lp user <user> showtracks`  
 **权限**: luckperms.user.showtracks  
-Displays a list of all of the tracks a user is currently on.
+显示玩家当前所在的全部路线。
 
 ___
 #### `/lp user <user> clear`  
 **权限**: luckperms.user.clear  
 **参数**:  
-* `[context...]` - the contexts to filter by
+* `[context...]` - 用于过滤的上下文
 
-Clears the user's permissions, parent groups and meta.
+清除玩家的权限，继承组和元数据。
 
 ___
 ### Group   (/lp group \<group\> ...)
 ___
 #### `/lp group <group> info`  
 **权限**: luckperms.group.info  
-Displays information about a group.
+显示一个组的信息。
 
 ___
 #### `/lp group <group> editor`  
 **权限**: luckperms.group.editor  
-Opens a web interface to edit permissions for the specified group. After changes are saved, a command will be given that you need to run for the changes to take effect.
+开启编辑指定的组的权限的网页接口，当更改保存后，你将会收到一条命令，使用后使更改生效。
 
 ___
 #### `/lp group <group> listmembers`  
 **权限**: luckperms.group.listmembers  
 **参数**:  
-* `[page]` - the page to view
+* `[page]` - 查看的页数
 
-Gets a list of the other users/groups which inherit directly from this group.
+显示直接继承这个组的用户/组
 
 ___
 #### `/lp group <group> setweight`  
 **权限**: luckperms.group.setweight  
 **参数**:  
-* `<weight>` - the weight to set
+* `<weight>` - 设置的权重
 
-Sets the groups weight value, which determines the order in which groups will be considered when accumulating a users permissions. Higher value = higher weight.
+设置组的权重值，这决定了决定用户的权限的顺序。越大的值代表越高的权重。
 
 ___
 #### `/lp group <group> showtracks`  
 **权限**: luckperms.group.showtracks  
-Displays a list of all of the tracks a group is currently on.
+显示一个组所在的所有的路线。
 
 ___
 #### `/lp group <group> clear`  
 **权限**: luckperms.group.clear  
 **参数**:  
-* `[context...]` - the contexts to filter by
+* `[context...]` - 用于过滤的上下文
 
-Clears the group's permissions, parent groups and meta.
+清除组的权限，继承组和元数据。
 
 ___
 #### `/lp group <group> rename`  
 **权限**: luckperms.group.rename  
 **参数**:  
-* `<new name>` - the new name for the group
+* `<new name>` - 组的新的名称
 
-Changes a group's name. Note that any members of this group will not know about the change, and will still point to the old group name. If you wish to update this, you'll need to use the bulk change feature to update the existing entries.
+更改组的名称，注意任何组的成员都不会知道这个变更，他们还将在原来的旧组的组名。如果你希望更新这些状态，你应该使用块变更特性来更新存在的条目。
 
 ___
 #### `/lp group <group> clone`  
 **权限**: luckperms.group.clone  
 **参数**:  
-* `<new name>` - the name of the clone
+* `<new name>` - 复制的名称
 
-Makes an exact copy of the group under a different name.
+创建一个组的不同名称的拷贝。
 
 ___
 ### Permission   (/lp user \<user\> permission ... | /lp group \<group\> permission ...)
 ___
 #### `/lp user/group <user|group> permission info`  
-**权限**: luckperms.user.permission.info or luckperms.group.permission.info  
-Displays a list of the permission nodes a user/group has.
+**权限**: luckperms.user.permission.info 或 luckperms.group.permission.info  
+显示一个用户/组拥有的所有的权限。
 
 ___
 #### `/lp user/group <user|group> permission set`  
 **权限**: luckperms.user.permission.set or luckperms.group.permission.set  
 **参数**:  
-* `<node>` - the permission node to set
-* `<true|false>` - the value to set the permission to
-* `[context...]` - the contexts to set the permission in
+* `<node>` - 设置的权限节点
+* `<true|false>` - 设置权限的值
+* `[context...]` - 设置权限的上下文
 
-Sets (or gives) a permission for a user/group. Providing a value of "false" will negate the permission.
+设置（或给予）某个用户/组一个权限，提供 false 值将会否定这个权限。
 
 ___
 #### `/lp user/group <user|group> permission unset`  
 **权限**: luckperms.user.permission.unset or luckperms.group.permission.unset  
 **参数**:  
-* `<node>` - the permission node to unset
-* `[context...]` - the contexts to unset the permission in
+* `<node>` - 取消设置的权限节点
+* `[context...]` - 取消设置权限的上下文
 
-Unsets (or removes) a permission for a user/group.
+取消设置一个用户或组的权限节点。
 
 ___
 #### `/lp user/group <user|group> permission settemp`  
 **权限**: luckperms.user.permission.settemp or luckperms.group.permission.settemp  
 **参数**:  
-* `<node>` - the permission node to set
-* `<true|false>` - the value to set the permission to
-* `<duration>` - the duration until the permission will expire
-* `[context...]` - the contexts to set the permission in
+* `<node>` - 设置的权限节点
+* `<true|false>` - 设置的权限的值
+* `<duration>` - 权限过期的时间
+* `[context...]` - 权限设置的上下文
 
-Sets a permission temporarily for a user/group. Providing a value of "false" will negate the permission. Duration should either be a time period, or a unix timestamp when the permission will expire. e.g. "3d13h45m" will set the permission to expire in 3 days, 13 hours and 45 minutes time. "1482694200" will set the permission to expire at 7:30PM on 25th December 2016.
+给一个玩家/组设置临时权限，提供 false 值将会否定这个权限。持续时间应为时间段或者一个标准的 Unix 时间戳，比如 "3d13h45m" 将会设置权限在 3 天, 13 小时 45 分钟后过期。"1482694200" 会设置过期时间为 7:30PM 于 25th December 2016。
 
 ___
 #### `/lp user/group <user|group> permission unsettemp`  
 **权限**: luckperms.user.permission.unsettemp or luckperms.group.permission.unsettemp  
 **参数**:  
-* `<node>` - the permission node to unset
-* `[context...]` - the contexts to unset the permission in
+* `<node>` - 取消设置的权限节点
+* `[context...]` - 取消设置权限的上下文
 
-Unsets a temporary permission for a user/group.
+取消设置一个用户或组的临时权限节点。
 
 ___
 #### `/lp user/group <user|group> permission check`  
 **权限**: luckperms.user.permission.check or luckperms.group.permission.check  
 **参数**:  
-* `<node>` - the permission node to check for
-* `[context...]` - the contexts to check for the permission in
+* `<node>` - 检查的权限节点
+* `[context...]` - 检查的权限节点的上下文
 
-Checks to see if a user/group has a certain permission.
+检查一个组或者玩家有特定的权限
 
 ___
 #### `/lp user/group <user|group> permission checkinherits`  
 **权限**: luckperms.user.permission.checkinherits or luckperms.group.permission.checkinherits  
 **参数**:  
-* `<node>` - the permission node to check for
-* `[context...]` - the contexts to check for the permission in
+* `<node>` - 检查的权限节点
+* `[context...]` - 检查的权限节点的上下文
 
-Checks to see if a user/group inherits a certain permission, and if so, where from.
+检查一个组或者玩家继承了特定的权限，如果是，从哪里继承的。
 
 ___
 
@@ -478,51 +478,52 @@ ___
 ___
 #### `/lp user/group <user|group> parent info`  
 **权限**: luckperms.user.parent.info or luckperms.group.parent.info  
-Displays a list of a user/group's parent groups. (groups they inherit from)
+显示一个用户/组的继承的组
 
 ___
 #### `/lp user/group <user|group> parent set`  
 **权限**: luckperms.user.parent.set or luckperms.group.parent.set  
 **参数**:  
-* `<group>` - the group to set
-* `[context...]` - the contexts to set the group in
+* `<group>` - 设置的组
+* `[context...]` - 设置的组的上下文
 
-Sets a user/group's parent. Unlike the "parent add" command, this command will clear all existing groups set at the given context. The add command will simply "add" the group to the existing ones a user/group has. If the command is executed with no context arguments, this command will also update a user's primary group.
+设置一个用户/组的继承组，不像是 "parent add" 命令，这个命令将会清空所有已经存在的组。"add" 命令只会简单的将组添加到已经存在的组里，如果命令执行时没有上下文环境，这个插件也会更新玩家的主组。
 
 ___
 #### `/lp user/group <user|group> parent add`  
 **权限**: luckperms.user.parent.add or luckperms.group.parent.add  
 **参数**:  
-* `<group>` - the group to add
-* `[context...]` - the contexts to add the group in
+* `<group>` - 添加的组
+* `[context...]` - 添加的组用的上下文
 
-Adds a parent to a user/group. Unlike the "parent set" command, this command will just accumulate the given parent with the ones the user/group already has. No existing parents will be removed from the user, and a user's primary group will be unaffected.
+添加一个集成组到一个玩家/组，不像是 "parent set" 命令，这个命令只会将组添加进已经存在的组的列表。没有已经存在的继承组会被移除，用户的主组也不会被影响。
 
 ___
 #### `/lp user/group <user|group> parent remove`  
 **权限**: luckperms.user.parent.remove or luckperms.group.parent.remove  
 **参数**:  
-* `<group>` - the group to remove
-* `[context...]` - the contexts to remove the group in
+* `<group>` - 移除的组
+* `[context...]` - 移除的组的上下文
 
-Removes a parent from the user/group.
+移除一个用户/组的继承组。
 
 ___
 #### `/lp user/group <user|group> parent settrack`  
 **权限**: luckperms.user.parent.settrack or luckperms.group.parent.settrack  
 **参数**:  
-* `<track>` - the track to set on
-* `<group>` - the group to set to, or a number relating to the position of the group on the given track
-* `[context...]` - the contexts to set the group in
+* `<track>` - 设置的路线
+* `<group>` - 设置的组，或者这个路线的组的相对位置
+* `[context...]` - 设置的组的上下文
 
-Sets a users/groups position on a given track. This behaves in the same way as the set command, except it only clears existing groups which are on the specified track. Other parent groups are not affected.
+设置用户/组在给出的路线的位置，这个跟 set 命令相同，除了这个将会清除在指定的路线上已经存在的组，其他继承组不会被影响。
+
 ___
 #### `/lp user/group <user|group> parent addtemp`  
 **权限**: luckperms.user.parent.addtemp or luckperms.group.parent.addtemp  
 **参数**:  
-* `<group>` - the group to add
-* `<duration>` - the duration until the group will expire
-* `[context...]` - the contexts to add the group in
+* `<group>` - 添加的组
+* `<duration>` - 组的过期时间
+* `[context...]` - 添加组的上下文
 
 Adds a parent to a user/group temporarily. Duration should either be a time period, or a unix timestamp when the permission will expire. e.g. "3d13h45m" will set the permission to expire in 3 days, 13 hours and 45 minutes time. "1482694200" will set the permission to expire at 7:30PM on 25th December 2016.
 
