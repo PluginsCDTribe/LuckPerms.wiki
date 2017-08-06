@@ -1,21 +1,21 @@
 # LuckPerms Wiki
 
-Welcome to the LuckPerms wiki. Here you will find a complete set of documentation for the plugin, outlining how to install, setup, configure and effectively use LuckPerms.
+欢迎来到 LuckPerms wiki。这里你将会找到本插件的完整的使用文档，包括了安装、设置、配置和如何高效的使用 LuckPerms。
 
-### Where to start?
-If you've never used a permissions plugin before, I suggest you start at the top of the **Setup** section and work your way through everything.
+### 从何开始?
+如果您从未使用过任意权限插件，我推荐你从头开始看。
 
-The basics are covered in detail in the [Usage](https://github.com/lucko/LuckPerms/wiki/Usage) section. Full command usage is detailed under [Command Usage](https://github.com/lucko/LuckPerms/wiki/Command-Usage).
+基础都在[使用教程](https://github.com/PluginsCDTribe/LuckPerms/wiki/Usage)页面。完整的命令使用在[命令使用](https://github.com/PluginsCDTribe/LuckPerms/wiki/Command-Usage)页面。
 
-### Can't find something?
+### 什么也没找到?
 
-If you have any further questions that haven't been answered within this wiki, you can contact me in a number of ways.
+如果你有更多的问题是这篇Wiki没有解决的，你可以通过以下几种方式联系我。
 
-* [Discord support server](https://discord.gg/W3FzxHA) (even if I'm not around, there's lots of other people here who can help!)
-* I am "Luck" on irc.esper.net, irc.spi.gt and chat.freenode.net
-* I am "Luck" on the SpigotMC and SpongePowered forums
-* Submit an issue [here on GitHub](https://github.com/lucko/LuckPerms/issues) (probably best if you're reporting a bug)
+* [Discord 服务器](https://discord.gg/W3FzxHA) (就算我不在，也有很多人帮助你!)
+* 在 irc.esper.net 我是 "Luck"，我也在 irc.spi.gt 和 chat.freenode.net
+* 在 SpigotMC 和 Sponge 论坛我是 "Luck"
+* 在[GitHub](https://github.com/lucko/LuckPerms/issues)提交一个 issue (如果你要提交一个BUG，这是最好的方式)
 
-### Some useful links
-* [**Development Builds**](https://ci.lucko.me/job/LuckPerms)
+### 一些有用的链接
+* [**开发构建**](https://ci.lucko.me/job/LuckPerms)
 * [**Javadocs**](https://luckperms.lucko.me/javadocs/)
