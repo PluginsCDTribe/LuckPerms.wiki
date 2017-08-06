@@ -35,4 +35,4 @@ LuckPerms 插件所使用的默认数据存储类型是 **H2 数据库**。
 这个数据格式普通的文本编辑器是**不能读取**的。
 如果你想要手动阅读/编辑LuckPerms插件的数据的话，你就需要切换到**YAML或JSON**存储格式，更改 `config.yml` 文件中的配置选项就好了。
 
-更多相关于存储类型的有关信息请阅读[下一节](https://github.com/lucko/LuckPerms/wiki/Choosing-a-Storage-type)
+更多相关于存储类型的有关信息请阅读[下一节](https://github.com/PluginsCDTribe/LuckPerms/wiki/Choosing-a-Storage-type)

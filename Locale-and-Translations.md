@@ -1,19 +1,19 @@
-All messages (including colour and formatting codes) in LuckPerms can be modified and changed. (within reason)
+LuckPerms 插件中所有的消息（包括颜色和格式代码）都能够修改。（似乎合情合理）
 
-Simply copy one of the files below and save it into the LuckPerms folder, and named as **"lang.yml"**.
+将下面的文件之一下载然后存储到LuckPerms的文件夹中，然后命名为 **"lang.yml"**。
 
-Edit the messages in the file to your liking, and then restart your server.
-
-
-## Translations
-* [**en_US** - English](https://github.com/lucko/LuckPerms/blob/master/.locale/en_US.yml)
-* [**es_ES** - Spanish](https://github.com/lucko/LuckPerms/blob/master/.locale/es_ES.yml)
-* [**ru_RU** - Russian](https://github.com/lucko/LuckPerms/blob/master/.locale/ru_RU.yml)
-* [**zh-CN** - Simplified Chinese](https://github.com/lucko/LuckPerms/blob/master/.locale/zh-CN.yml)
-* [**pl_PL** - Polish](https://github.com/lucko/LuckPerms/blob/master/.locale/pl_PL.yml)
+将文件中的消息文本改成你喜欢的样子，然后重启你的服务器就好了。
 
 
-### Contributing translations
-I (and everyone else) would be grateful if those who do make translations submit the changes back to the project so others can benefit.
+## 语言文件
+* [**en_US** - English](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/en_US.yml)
+* [**es_ES** - Spanish](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/es_ES.yml)
+* [**ru_RU** - Russian](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/ru_RU.yml)
+* [**zh-CN** - Simplified Chinese](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/zh-CN.yml)
+* [**pl_PL** - Polish](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/pl_PL.yml)
 
-The "en_US" translation above should be used as a baseline. Only the values should be changed. The keys should remain the same.
+
+### 为翻译做贡献
+如果你翻译了语言文件，然后提交回工程的话，我（和其他使用本插件的人）会很高兴的，因为其他使用者会受益。
+
+上面的 "en_US" 语言文件应作为翻译的标准，你只能修改文本消息的值，关键字应保留原样。

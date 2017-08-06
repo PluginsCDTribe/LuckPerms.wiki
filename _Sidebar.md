@@ -1,7 +1,7 @@
 ![](https://i.imgur.com/bfaq4vv.png)
 # LuckPerms
 * [**Why LuckPerms?**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Why-LuckPerms)
-### Setup
+### 安装
 * [**安装**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Setup)
 * [**选择存储类型**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Choosing-a-Storage-type)
 * [**使用教程**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Usage)
@@ -25,6 +25,6 @@
 ### 开发者
 * [**开发者 API**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Developer-API)
 
-### Other
-* [**Locale and Translations**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Locale-and-Translations)
+### 其他
+* [**本地化与语言文件**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Locale-and-Translations)
 * [**PlaceholderAPI**](https://github.com/PluginsCDTribe/LuckPerms/wiki/PlaceholderAPI)

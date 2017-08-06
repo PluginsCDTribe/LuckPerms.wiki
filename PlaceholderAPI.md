@@ -1,104 +1,106 @@
-LuckPerms has a few placeholders available in extended_clip's [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/).
+在 extended_clip 的 [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) 插件中，LuckPerms 也注册了一些变量（Placeholders）。
 
-The LuckPerms identifier is just **"luckperms"**.
+LuckPerms 插件所使用的标识符是 **luckperms**。
 
-## Usage
+## 使用
 
-To use the placeholders, you need to run the commands below. This will install the LuckPerms placeholder expansion so you can use the placeholders listed below.
+要想使用变量的话，你需要运行下列命令。
+这些命令的作用就是安装 LuckPerms 的变量扩展，安装后你就可以使用下面列举出的变量了。
+
 ##### `/papi ecloud download LuckPerms`
 ##### `/papi reload`
-Keep in mind you will need to be opped in order to run these commands (or you can just run them from console).
+请记住使用这些指令你需要OP权限（或者你也可以选择在控制台中运行这些指令）
 
-Also note that if you only want to retrieve prefix/suffix data, you can use the Vault placeholders if you have Vault installed on your server, and the Vault expansion installed.
+同时请注意，如果你想得到玩家的前缀或后缀数据，——如果你在服务器上安装了Vault插件和Vault的变量扩展的话，你也可以使用 Vault 插件所提供的变量。
 
 ## Placeholders
 ### `%luckperms_group_name%`
-**Description:** Returns the name of the players primary group    
-**Example:** n/a
+**使用说明:** 返回玩家当前所在组的名字  
+**使用示例:** n/a
 
 ___
 ### `%luckperms_context_<context key>%`
-**Description:** Returns the value of the given context, or empty if the context is not assigned.    
-**Example:** %luckperms_context_server%
+**使用说明:** 返回给定内容关键字的值，如果内容没有值的话会返回空
+**使用示例:** %luckperms_context_server%
 
 ___
 ### `%luckperms_groups%`
-**Description:** Returns a list of all groups on the server, separated by commas    
-**Example:** n/a
+**使用说明:** 返回服务器上的权限组列表，用逗号分割
+**使用示例:** n/a
 
 ___
 ### `%luckperms_has_permission_<permission>%`
-**Description:** Checks if the player has the given permission set directly. Does not account for wildcards, or inherited permissions.    
-**Example:** %luckperms_has_permission_essentials.ban%
+**使用说明:** 检查玩家是否直接拥有该权限，不会检查通配符或继承的权限
+**使用示例:** %luckperms_has_permission_essentials.ban%
 
 ___
 ### `%luckperms_check_permission_<permission>%`
-**Description:** Checks to see if the player has a given permission. This is done in the same way a plugin would check for a permission    
-**Example:** %luckperms_check_permission_some.cool.permission%
+**使用说明:** 检查玩家是否拥有指定权限，这个变量工作的方式和正常插件的检查方式没有区别
+**使用示例:** %luckperms_check_permission_some.cool.permission%
 
 ___
 ### `%luckperms_in_group_<group>%`
-**Description:** Returns if the player is a member of a given group. Does not include inherited groups.    
-**Example:** %luckperms_in_group_admin%
+**使用说明:** 返回玩家是否为给定组的成员，不包括继承组
+**使用示例:** %luckperms_in_group_admin%
 
 ___
 ### `%luckperms_inherits_group_<group>%`
-**Description:** Returns if the player is in or inherits a given group.    
-**Example:** %luckperms_inherits_group_vip%
+**使用说明:** 返回玩家是否在给定组或继承给定组
+**使用示例:** %luckperms_inherits_group_vip%
 
 ___
 ### `%luckperms_on_track_<track>%`
-**Description:** Returns if the players primary group is on the given track.    
-**Example:** %luckperms_on_track_staff%
+**使用说明:** 返回玩家的权限组是否在给定权限组树上
+**使用示例:** %luckperms_on_track_staff%
 
 ___
 ### `%luckperms_has_groups_on_track_<track>%`
-**Description:** Returns if the player inherits from any groups on the given track    
-**Example:** %luckperms_on_track_donor%
+**使用说明:** 检查玩家是否继承给定权限组树中的任何一个组
+**使用示例:** %luckperms_on_track_donor%
 
 ___
 ### `%luckperms_highest_group_by_weight%`
-**Description:** Returns the name of the players highest prioity group.    
-**Example:** n/a
+**使用说明:** 返回玩家所在权限组树种的最高级权限组
+**使用示例:** n/a
 
 ___
 ### `%luckperms_lowest_group_by_weight%`
-**Description:** Returns the name of the players lowest priority group.    
-**Example:** n/a
+**使用说明:** 返回玩家所在权限组树种的最低级权限组
+**使用示例:** n/a
 
 ___
 ### `%luckperms_first_group_on_tracks_<tracks>%`
-**Description:** Returns the name of the first group a player has on the given tracks. Tracks represents a comma separated list of tracks. Each group in the tracks is considered in order.    
-**Example:** %luckperms_first_group_on_tracks_staff,donor%
+**使用说明:** 返回玩家在给定权限组树上所在的第一个组，权限组树会返回一组用逗号分隔的权限组名，权限组树中的每一个权限组都正序排列。
+**使用示例:** %luckperms_first_group_on_tracks_staff,donor%
 
 ___
 ### `%luckperms_last_group_on_tracks_<tracks>%`
-**Description:** Returns the name of the last group a player has on the given tracks. Tracks represents a comma separated list of tracks. Each group in the tracks is considered in reverse order.    
-**Example:** %luckperms_last_group_on_tracks_staff,donor%
+**使用说明:** 返回玩家在给定权限组树上所在的最后一个组，权限组树会返回一组用逗号分隔的权限组名，权限组树中的每一个权限组都倒序排列。
+**使用示例:** %luckperms_last_group_on_tracks_staff,donor%
 
 ___
 ### `%luckperms_expiry_time_<permission>%`
-**Description:** Gets the time until the given permission will expire for the player. Returns empty if the player doesn't have the permission.    
-**Example:** %luckperms_expiry_time_essentials.fly%
+**使用说明:** 获得玩家拥有的临时权限剩余的时间，如果玩家没有该权限的话会返回空
+**使用示例:** %luckperms_expiry_time_essentials.fly%
 
 ___
 ### `%luckperms_group_expiry_time_<group name>%`
-**Description:** Gets the time until the given group membership will expire for the player. Returns empty if the player doesn't have the group.    
-**Example:** %luckperms_group_expiry_time_vip%
+**使用说明:** 获得玩家拥有的临时权限组所剩余的时间，如果玩家不在该权限组的话会返回空
+**使用示例:** %luckperms_group_expiry_time_vip%
 
 ___
 ### `%luckperms_prefix%`
-**Description:** Returns the players prefix. Results may be more accurate using the Vault placeholders, as this lookup is not affected by the Vault configuration options.    
-**Example:** n/a
+**使用说明:** 返回玩家的前缀，使用Vault所提供的变量所输出的结果可能会更精确，这一项不会被Vault的配置设置影响
+**使用示例:** n/a
 
 ___
 ### `%luckperms_suffix%`
-**Description:** Returns the players suffix. Results may be more accurate using the Vault placeholders, as this lookup is not affected by the Vault configuration options.    
-**Example:** n/a
+**使用说明:** 返回玩家的后缀，使用Vault所提供的变量所输出的结果可能会更精确，这一项不会被Vault的配置设置影响
+**使用示例:** n/a
 
 ___
 ### `%luckperms_meta_<meta key>%`
-**Description:** Returns the value associated with the given meta key.    
-**Example:** %luckperms_meta_some-key%
+**使用说明:** 返回与指定Meta关键字联系的值
+**使用示例:** %luckperms_meta_some-key%
 
 ___
