@@ -1,8 +1,8 @@
-This guide covers how to setup and manage prefixes, suffixes and meta with LuckPerms.
+这教程包括如何使用LuckPerms插件设置和管理玩家的前缀，后缀以及元数据。
 
-If you are already familiar with these concepts, and just want to view how the commands work, then you should read the "meta" section of the [Command Usage](https://github.com/lucko/LuckPerms/wiki/Command-Usage#meta---lp-user-user-meta---lp-group-group-meta-) page.
+如果你已经对这些概念很熟悉了，或是只想查看本插件如何实现更改，你应该阅读[命令使用](https://github.com/lucko/LuckPerms/wiki/Command-Usage#meta---lp-user-user-meta---lp-group-group-meta-) 页面的 “section” 小节。
 
-# Key Definitions
+# 关键字定义
 ### Prefix / Suffix
 Prefixes and suffixes on Minecraft servers relate to the text that comes before and after your username in chat.
 
