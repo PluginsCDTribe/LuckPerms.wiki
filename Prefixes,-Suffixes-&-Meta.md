@@ -2,29 +2,31 @@
 
 如果你已经对这些概念很熟悉了，或是只想查看本插件如何实现更改，你应该阅读[命令使用](https://github.com/lucko/LuckPerms/wiki/Command-Usage#meta---lp-user-user-meta---lp-group-group-meta-) 页面的 “section” 小节。
 
-# 关键字定义
-### Prefix / Suffix
-Prefixes and suffixes on Minecraft servers relate to the text that comes before and after your username in chat.
+# 关键术语
+### 前缀/后缀
+Minecraft服务器上的前缀和后缀代指你聊天用户名前后的文本。
 
-For example, given the chat message:
+举个例子，在下列的聊天中：
 ```
 [Admin] Luck the great: Hello!
 ```
-The prefix is the `"[Admin] "` part, and the suffix is `" the great"` part.
+玩家的前缀是`"[Admin] "`部分，玩家的后缀是`" the great"`部分。
 
-### Meta
-Also sometimes referred to as "options" or "variables", meta is just a general term for extra data associated with a user or group. Unlike permissions, meta is split up into two parts, the "key" and the "value". The key is the name of the meta, and the value is whatever the key is set to.
+### 元数据
+有时元数据指“选项”或“变量”，元数据是跟权限组有关的额外数据部分。与权限不同的是，元数据分成两部分，一部分是“关键字”，另一部分是“值”。
 
-For example, my user might have the following meta, to indicate that I can have a maximum of 5 homes, and that my username should be colored blue.
+关键字就是元数据的名字，值就是关键字所代表的数据。
+
+举个例子，我的用户有下列的元数据，这元数据代表我最多能设置5个家，然后我的用户名应该是蓝色的。
 ```
 max-homes = 5
 username-color: blue
 ```
 
-## Who provides what?
-Generally, plugins which provide and manage permissions on your server will also have functionality to allow you to set, manage and store prefixes/suffixes/meta. This is true of LuckPerms.
+## 是谁提供了对这些的支持？
+一般来说，提供服务器管理权限的插件就有能够让你设置，管理和储存玩家的前缀，后缀和元数据的功能，这对于LuckPerms插件来说也一样。、
 
-Occasionally, permissions plugins will also provide the means to apply this data to the chat. This is not the case for LuckPerms, and you'll need an addittional plugin to apply chat formatting for you. More on this later.
+有时，提供这些设置的权限插件也能够直接在游戏中应用这些值。但是这对于LuckPerms来说不是它能做到的任务，你需要安装另一款额外的插件来在游戏聊天中应用，关于这点我们稍后详述。
 
 ## How do prefixes/suffixes/meta get stored
 Prefixes and suffixes in LuckPerms are converted and stored as permission nodes. You'll notice that when you add a prefix or suffix to a user/group, that a new entry will appear in their permissions data which relates to the value you set. Why do it this way? Well, it makes things much easier from a programming point of view to have everything stored in the same place, and in similar formats. It also means you can easily manipulate prefix and suffix data in the same way you do for permissions.
