@@ -78,29 +78,33 @@ LuckPerms 插件将前缀和后缀转换成权限节点来存储。你可能会�
 
 如果玩家在服务器上在线的话，这会直接给你展示所提供给要读取LuckPerms信息的插件的前缀或后缀。
 
-## Displaying prefixes and suffixes
-As mentioned earlier, LuckPerms does not handle any of the chat formatting for you. You will need to install an external plugin to do it for you.
+## 展示前缀和后缀
+就像早些时候提到的那样，LuckPerms插件不会为你处理任何的聊天格式相关信息。
 
-Some recommendations are listed below.
+你需要安装额外的插件来做到这个。
+
+下面为你列出了一些推荐的聊天管理插件。
 
 ### Bukkit/Spigot
-LuckPerms has support for **any** chat formatting plugin which can read data from [Vault](https://dev.bukkit.org/projects/vault). You need to have Vault installed on your server for this to work.
+LuckPerms 目前已经支持**所有**能够从 [Vault](https://dev.bukkit.org/projects/vault) 插件读取信息的聊天管理插件了。
 
-If you're having issues with a plugin not picking up data correctly, please make sure the output of `/vault-info` shows that data is being read from LuckPerms.
+你需要在你的服务器上安装Vault来让其工作。
 
-Some popular chat formatting plugins which work with Vault include:
-* [EssentialsXChat](https://ci.drtshock.net/job/EssentialsX/) - an updated fork of the original Essentials plugin. (the 'X' is important!)
+如果你发现某款插件所获取的数据不正确的话，请确保 `/vault-info` 插件输出的信息展示的数据是从LuckPerms插件处读取的。
+
+一些较为受欢迎的，且支持Vault的聊天管理插件包括：
+* [EssentialsXChat](https://ci.drtshock.net/job/EssentialsX/) —— 原来的Essentials插件的升级复刻版本。（“X” 是很重要的！）
 * [ChatEx](https://dev.bukkit.org/projects/chatex)
-* [DeluxeChat](https://www.spigotmc.org/resources/deluxechat.1277/) - you can use either the Vault or LuckPerms placeholders.
-* [ChatControl](https://www.spigotmc.org/resources/10258/) - also supports a bunch of other stuff to help manage the chat.
+* [DeluxeChat](https://www.spigotmc.org/resources/deluxechat.1277/) —— 你能够使用Vault或LuckPerms所提供的Placeholder变量。
+* [ChatControl](https://www.spigotmc.org/resources/10258/) —— 也支持其他选项的设置来帮助管理聊天。
 
-This is by no means a definitive list. Anything that supports Vault also supports LuckPerms!
+列举出所有可用的插件没有任何意义，再说一遍，所有支持Vault的聊天管理插件都支持LuckPerms！
 
 
 ### BungeeCord
-* [gChat](https://github.com/lucko/gChat) (written by me :wink:)
+* [gChat](https://github.com/lucko/gChat) (我写的 :wink:)
 * [MultiChat](https://www.spigotmc.org/resources/multichat.26204/)
 * [BungeeChat](https://www.spigotmc.org/resources/bungee-chat.12592/)
 
 ### Sponge
-* [Nucleus](http://nucleuspowered.org/) - an "essentials" like plugin, which also includes a [module for chat formatting](http://nucleuspowered.org/docs/modules/chat.html).
+* [Nucleus](http://nucleuspowered.org/) —— 就像是“Essentials”一样的插件，包括 [聊天管理模块](http://nucleuspowered.org/docs/modules/chat.html).
