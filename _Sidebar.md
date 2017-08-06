@@ -14,12 +14,12 @@
 ### 特性
 * [**权限检查系统（Verbose）**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Verbose)
 * [**块编辑**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Bulk-Editing)
-* [**Instant Updates**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Instant-Update-Propagation)
+* [**即时更新权限变更**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Instant-Update-Propagation)
 * [**切换存储 & 备份**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Switching-storage-types)
 * [**权限组路线**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Tracks)
 * [**前缀，后缀与元数据**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Prefixes,-Suffixes-&-Meta)
 * [**前缀与后缀的堆叠**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Prefix-&-Suffix-Stacking)
-* [**Advanced Setup**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Advanced-Setup)
+* [**高级设置**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Advanced-Setup)
 * [**默认组**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Default-Groups)
 
 ### 开发者
