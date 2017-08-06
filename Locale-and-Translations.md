@@ -6,11 +6,11 @@ LuckPerms 插件中所有的消息（包括颜色和格式代码）都能够修�
 
 
 ## 语言文件
-* [**en_US** - English](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/en_US.yml)
-* [**es_ES** - Spanish](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/es_ES.yml)
-* [**ru_RU** - Russian](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/ru_RU.yml)
-* [**zh-CN** - Simplified Chinese](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/zh-CN.yml)
-* [**pl_PL** - Polish](https://github.com/PluginsCDTribe/LuckPerms/blob/master/.locale/pl_PL.yml)
+* [**en_US** - 英语](https://github.com/lucko/LuckPerms/blob/master/.locale/en_US.yml)
+* [**es_ES** - 西班牙语](https://github.com/lucko/LuckPerms/blob/master/.locale/es_ES.yml)
+* [**ru_RU** - 俄语](https://github.com/lucko/LuckPerms/blob/master/.locale/ru_RU.yml)
+* [**zh-CN** - 简体中文](https://github.com/lucko/LuckPerms/blob/master/.locale/zh-CN.yml)
+* [**pl_PL** - 波兰语](https://github.com/lucko/LuckPerms/blob/master/.locale/pl_PL.yml)
 
 
 ### 为翻译做贡献
