@@ -1,23 +1,23 @@
-Even been in a situation where you need to find a permission for a certain command or feature, but can't find any documentation for it?
+你曾经经历过想要找到某条命令或某种特性的使用权限，但找不到作者提供的帮助文档这种情况吗？
 
-Maybe the documentation is outdated, or just doesn't contain the right info. Perhaps you want to debug an issue with players not having the right permissions, or are just interested in what plugins are checking for.
+可能作者提供的帮助文档过期了，或是内含的信息不正确。可能你想要修复玩家没有正确权限的问题，或是仅仅是对插件所检查的权限感兴趣……
 
-The verbose system allows you to monitor permission checks occurring in real time! 😄 
+权限检查系统能够让你监视一段时间内的权限检查操作！😄 
 
-## How to use it
-The command usage is as follows:
+## 如何使用本系统
+指令的使用方法如下：
 
 ### `/lp verbose <on|record|off|paste> [filter]`
-The first argument enables/disables the system, and the second sets up the filter.
+第一个参数会启用/禁用本系统，第二个参数设置权限筛选器。
 
-| Option   | Description |
+| 选项   | 描述 |
 |----------|-------------|
-| `on`     | Enables the system, and will send you an alert in chat when the filter is matched. |
-| `record` | Same as "on", however you will not be notified via chat. |
-| `off`    | Just disables the system, and clears any matches from memory. |
-| `paste`  | Same as "off", but will also upload the first 500 results to the web, and provide you with a link. |
+| `on`     | 启用本系统，并且在设置的筛选权限被检查时会发消息提示您。|
+| `record` | 与“on”的作用相同，但是您的聊天框不会收到提醒。 |
+| `off`    | 会禁用本系统，清除内存中所有的存储记忆。|
+| `paste`  | 与“off”的作用相同，但是会将最先的500个结果上传到一个网页上，然后提供给你一个链接。 |
 
-#### Filters
+#### 筛选器
 The filter is an expression used to match permission entries, and ignore entries you don't need. It could just be a player name, or much more advanced.
 
 A filter string will match the start of the permission being checked, or the users full name. You can use `&` (and), `|` (or), and `!` (not / negate) to setup expressions. Parenthesis `(  )` are also supported.
