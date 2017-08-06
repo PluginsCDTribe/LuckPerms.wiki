@@ -1,9 +1,10 @@
-Command usage is printed to the console/chat whenever invalid arguments are provided. **Simply typing /lp or /lpb** will list all commands a user has permission to use.
+当输入无效的参数时，命令的使用方法将会打印在控制台/聊天中，**简单的输入 /lp 或者 /lpb** 会显示当前用户的权限能够使用的所有命令。
 
-If the only thing returned when you type a command is the plugin version, you do not have permission to use any of the commands. You need to use the server console to [give yourself access to LuckPerms commands first](https://github.com/lucko/LuckPerms/wiki/Usage#granting-full-access-to-modify-permissions).
+如果输入命令后返回的只有插件版本，那么你没有权限使用任何插件，你需要使用服务器控制台来[给自己使用 LuckPerms 命令的权限](https://github.com/lucko/LuckPerms/wiki/Usage#granting-full-access-to-modify-permissions)。
 
-### Aliases
-A list of aliases for each platform are listed below. Each command works in exactly the same manner, so you can use whichever you prefer.
+### 别名
+每个平台的可用的别名都列在下方，每个命令的效果都是一样的，所以你可以选择自己喜欢的来使用。
+
 
 | Bukkit / Sponge  | BungeeCord       |
 |------------------|------------------|
@@ -13,39 +14,39 @@ A list of aliases for each platform are listed below. Each command works in exac
 | /perm            | /bperm           |
 | /lp              | /lpb             |
 
-**`Important:`** Commands are different on BungeeCord. This is so you can choose where your command gets directed to. If commands were the same, you would never be able to control LuckPerms on a backend server.
+**重要** 在BungeeCord上命令有所不同，这可以让你选择命令使用的地方，如果命令全部相同，那么你就没有机会控制你的子服务器了。
 
-If you are using Bukkit/Spigot, by default, all users with OP have access to LuckPerms commands. You can change this in the config.
+如果你在使用 Bukkit/Spigot，作为默认，所有是OP的玩家都有使用LuckPerms命令的权限，你可以在配置文件中更改这项选项。
 
-### What is "Context"
-The argument `context` is used frequently in the LuckPerms commands as an argument, and it's meaning may not be obvious to most users.
+### 什么是上下文(Context)
+参数 `context` 在LuckPerms中使用频率很高，他的意义对大多数的用户可能不是那么显而易见。
 
-Context, in the most basic sense simply means the **circumstances where** a certain permission, parent, prefix, suffix or meta value **will apply**.
+Context，在常识中，意味着环境，某个权限，父组，前缀后缀抑或是元数据。
 
-Contexts are split into two parts, the **key** and the **value**. LuckPerms provides two contexts by default, the `server` and `world` contexts, but it's possible that other plugins on the server will provide more contexts for you to use. A users "current" contexts can be found in the output of the user info command.
+上下文分为两部分，键和值。LuckPerms提供了默认的两种上下文，服务器和世界上下文，但是可能服务器的其他的插件提供更多可用的上下文，用户的"金钱"上下文可以在使用用户命令时找到。
 
-For example, if I wanted to set a permission in a specific world, I would use the "world" context. For the sake of explaining, let's say the world is called "nether". The context I would specify in the command would be `world=nether`. 
+举个例子，如果我想要在特定的世界设定我的权限，我就会使用世界上下文，解释的更详细些，我们假设这个世界叫做"nether"，我在命令中使用的上下文就将是`world=nether`。
 
-When used in commands, the context "key" and the context "value" are separated by the equals sign. `=` You can specify as many contexts as you like, but remember that ALL of the contexts have to be met by the player in order for the permission/parent/thing to apply.
+当在命令中使用时，上下文 "key" 和 "value" 使用 `=` 分隔，你可以指定任意多的上下文，但是请记住所有的上下文都应该指定玩家相关的来应用权限之类的东西。
 
-Finally, an example. I want to set the "luckperms.info" permission to true in the "nether" world, and on the "factions" server. The command would be:
+最终，举个例子，我想将 "luckperms.info" 权限在 "nether" 世界设置为 true，只有在 "factions" 服务器有效，命令将会是：
 
 `/luckperms user Luck permission set luckperms.info true server=factions world=nether`.
 
-This same format can be applied to any of the commands that accept "context" as an argument. :smile:
+这就是用来接收上下文的命令的相同的格式。
 
-> And finally, just a note for users who have been using the plugin for a while, the old way of specifying `[server] [world]` as two extra arguments at the end of a command is still supported!
+> 最终，给老用户的一些提醒，在命令的最后添加两个额外的 `[服务器] [世界]` 参数仍然被支持！
 
-# Overview
-#### Arguments Key:
-* `<required>` - you *must* specify this argument when running the command
-* `[optional]` - you do not need to specify this argument. a default will be used if not given.
+# 概览
+#### 参数键值：
+* `<必需>` - 运行指令时你 *必需* 指定这个参数
+* `[可选]` - 如果没有指定将会使用默认
 
-If you want to include spaces in arguments, you must escape the argument with quotes. `"  "`
+如果你想在参数中添加空格，你必须像这样 `" "` 使用引号把参数包起来。
 
-The alias used below (/lp) can be exchanged for any of the ones listed in the aliases section above.
+下方使用的别名 (/lp) 可以使用上方介绍的别名中的任意一个替换。
 
-### General
+### 基础
 *  [/lp](#lp)
 *  [/lp `sync`](#lp-sync)
 *  [/lp `info`](#lp-info)
@@ -66,7 +67,7 @@ The alias used below (/lp) can be exchanged for any of the ones listed in the al
 *  [/lp `deletetrack` \<track\>](#lp-deletetrack)
 *  [/lp `listtracks`](#lp-listtracks)
 
-### User   (/lp user \<user\> ...)
+### 用户   (/lp user \<user\> ...)
 *  [/lp user \<user\> `info`](#lp-user-user-info)
 *  [/lp user \<user\> `permission`](#permission---lp-user-user-permission---lp-group-group-permission-)
 *  [/lp user \<user\> `parent`](#parent---lp-user-user-parent---lp-group-group-parent-)
@@ -78,7 +79,7 @@ The alias used below (/lp) can be exchanged for any of the ones listed in the al
 *  [/lp user \<user\> `showtracks`](#lp-user-user-showtracks)
 *  [/lp user \<user\> `clear` [context...]](#lp-user-user-clear)
 
-### Group   (/lp group \<group\> ...)
+### 组   (/lp group \<group\> ...)
 *  [/lp group \<group\> `info`](#lp-group-group-info)
 *  [/lp group \<group\> `permission`](#permission---lp-user-user-permission---lp-group-group-permission-)
 *  [/lp group \<group\> `parent`](#parent---lp-user-user-parent---lp-group-group-parent-)
@@ -91,7 +92,7 @@ The alias used below (/lp) can be exchanged for any of the ones listed in the al
 *  [/lp group \<group\> `rename` \<new name\>](#lp-group-group-rename)
 *  [/lp group \<group\> `clone` \<name of clone\>](#lp-group-group-clone)
 
-### Permission   (/lp user \<user\> permission ... | /lp group \<group\> permission ...)
+### 权限   (/lp user \<user\> permission ... | /lp group \<group\> permission ...)
 *  [`info`](#lp-usergroup-usergroup-permission-info)
 *  [`set` \<node\> \<true/false\> [context...]](#lp-usergroup-usergroup-permission-set)
 *  [`unset` \<node\> [context...]](#lp-usergroup-usergroup-permission-unset)
@@ -100,7 +101,7 @@ The alias used below (/lp) can be exchanged for any of the ones listed in the al
 *  [`check` \<node\> [context...]](#lp-usergroup-usergroup-permission-check)
 *  [`checkinherits` \<node\> [context...]](#lp-usergroup-usergroup-permission-checkinherits)
 
-### Parent   (/lp user \<user\> parent ... | /lp group \<group\> parent ...)
+### 继承   (/lp user \<user\> parent ... | /lp group \<group\> parent ...)
 *  [`info`](#lp-usergroup-usergroup-parent-info)
 *  [`set` \<group\> [context...]](#lp-usergroup-usergroup-parent-set)
 *  [`add` \<group\> [context...]](#lp-usergroup-usergroup-parent-add)
@@ -111,7 +112,7 @@ The alias used below (/lp) can be exchanged for any of the ones listed in the al
 *  [`clear` [context...]](#lp-usergroup-usergroup-parent-clear)
 *  [`cleartrack` \<track\> [context...]](#lp-usergroup-usergroup-parent-cleartrack)
 
-### Meta   (/lp user \<user\> meta ... | /lp group \<group\> meta ...)
+### 元数据   (/lp user \<user\> meta ... | /lp group \<group\> meta ...)
 *  [`info`](#lp-usergroup-usergroup-meta-info)
 *  [`set` \<key\> \<value\> [context...]](#lp-usergroup-usergroup-meta-set)
 *  [`unset` \<key\> [context...]](#lp-usergroup-usergroup-meta-unset)
@@ -127,7 +128,7 @@ The alias used below (/lp) can be exchanged for any of the ones listed in the al
 *  [`removetempsuffix` \<priority\> [suffix] [context...]](#lp-usergroup-usergroup-meta-removetempsuffix)
 *  [`clear` [context...]](#lp-usergroup-usergroup-meta-clear)
 
-### Track   (/lp track \<track\> ...)
+### 轨道   (/lp track \<track\> ...)
 *  [/lp track \<track\> `info`](#lp-track-track-info)
 *  [/lp track \<track\> `append` \<group\>](#lp-track-track-append)
 *  [/lp track \<track\> `insert` \<group\> \<position\>](#lp-track-track-insert)
@@ -136,7 +137,7 @@ The alias used below (/lp) can be exchanged for any of the ones listed in the al
 *  [/lp track \<track\> `rename` \<new name\>](#lp-track-track-rename)
 *  [/lp track \<track\> `clone` \<name of clone\>](#lp-track-track-clone)
 
-### Log   (/lp log ...)
+### 日志   (/lp log ...)
 *  [/lp log `recent` [user] [page]](#lp-log-recent)
 *  [/lp log `search` \<query\> [page]](#lp-log-search)
 *  [/lp log `notify` [on|off]](#lp-log-notify)
@@ -145,28 +146,28 @@ The alias used below (/lp) can be exchanged for any of the ones listed in the al
 *  [/lp log `grouphistory` \<group\> [page]](#lp-log-grouphistory)
 *  [/lp log `trackhistory` \<track\> [page]](#lp-log-trackhistory)
 
-# Command Detail
+# 命令细节
 
-### General
+### 基础
 ___
 #### `/lp`  
-**Permission**: n/a  
-Base LuckPerms command. Will print a list of the LuckPerms commands a user has permission to use, with brief information about what each command does, and what arguments it accepts.  
+**权限**: n/a  
+基础的 LuckPerms 命令。将会打印用户有权限使用的所有的命令，包含每个命令的基础信息，和接受的参数。
 
 ___
 #### `/lp sync`  
-**Permission**: luckperms.sync  
+**权限**: luckperms.sync  
 Performs a refresh of all currently loaded data. If any changes have been made to the data in the storage, this command will update the copy on the server to include those changes. 
 
 ___
 #### `/lp info`  
-**Permission**: luckperms.info  
+**权限**: luckperms.info  
 Lists some information/data about LuckPerms, including debugging output, statistics, settings, and important values from the configuration. 
 
 ___
 #### `/lp verbose`  
-**Permission**: luckperms.verbose  
-**Arguments**:  
+**权限**: luckperms.verbose  
+**参数**:  
 * `<on|record|off|paste>` - whether to enable/disable logging, or to paste the logged output
 * `[filter]` - the filter to sort the output
 
@@ -187,8 +188,8 @@ More information can be found [**here**](https://github.com/lucko/LuckPerms/wiki
 
 ___
 #### `/lp tree`  
-**Permission**: luckperms.tree  
-**Arguments**:  
+**权限**: luckperms.tree  
+**参数**:  
 * `[selection]` - the root of the tree (specify `.` to include all permissions)
 * `[max level]` - how many sub branches should be returned (in other words, the width of the tree)
 * `[player]` - the name of an online player to check against
@@ -203,16 +204,16 @@ Max level allows you to define how many sub branches will be included. For examp
 
 ___
 #### `/lp search`  
-**Permission**: luckperms.search  
-**Arguments**:  
+**权限**: luckperms.search  
+**参数**:  
 * `<permission>` - the permission to search for
 
 Searches all users/groups for a specific permission, and returns a paginated list of all found entries. 
 
 ___
 #### `/lp check`  
-**Permission**: luckperms.check  
-**Arguments**:  
+**权限**: luckperms.check  
+**参数**:  
 * `<user>` - the user to check
 * `<permission>` - the permission to check for
 
@@ -220,80 +221,80 @@ Performs a standard permission check on an online player, and returns the result
 
 ___
 #### `/lp networksync`  
-**Permission**: luckperms.sync  
+**权限**: luckperms.sync  
 Refreshes all cached data with the storage provider, and then uses the plugins Messaging Service (if configured) to "ping" all other connected servers and request that they sync too.
 
 ___
 #### `/lp import`  
-**Permission**: luckperms.import  
-**Arguments**:  
+**权限**: luckperms.import  
+**参数**:  
 * `<file>` - the file to import from
 
 Imports data into LuckPerms from a file. The file must be a list of commands, starting with "/luckperms". This file can be generated using the export command. The file is expected to be in the plugin directory.
 
 ___
 #### `/lp export`  
-**Permission**: luckperms.export  
-**Arguments**:  
+**权限**: luckperms.export  
+**参数**:  
 * `<file>` - the file to export to
 
 Exports data from LuckPerms into a file. This file can either be used as a backup, or used to move data between LuckPerms installations. The file can be re-imported using the import command. The generated file will be in the plugin directory.
 
 ___
 #### `/lp reloadconfig`  
-**Permission**: luckperms.reloadconfig  
+**权限**: luckperms.reloadconfig  
 Reloads some values from the configuration file. Not all entries are reloaded by this command, and some require a full server reboot to take effect. (storage settings, for example)
 
 ___
 #### `/lp bulkupdate`  
-**Permission**: **Console Only**  
+**权限**: **Console Only**  
 Allows you to perform a bulk modifiction to all permission data. A detailed guide on how to use this command can be found [here](https://github.com/lucko/LuckPerms/wiki/Bulk-Editing).
 
 ___
 #### `/lp migration`  
-**Permission**: luckperms.migration  
+**权限**: luckperms.migration  
 Main command used for the migration system. Allows you to import permissions data into LuckPerms from other permission plugins. More information about this feature can be found [here](https://github.com/lucko/LuckPerms/wiki/Migration).
 
 ___
 #### `/lp creategroup`  
-**Permission**: luckperms.creategroup  
-**Arguments**:  
+**权限**: luckperms.creategroup  
+**参数**:  
 * `<name>` - the name of the group
 
 Creates a new group.
 
 ___
 #### `/lp deletegroup`  
-**Permission**: luckperms.deletegroup  
-**Arguments**:  
+**权限**: luckperms.deletegroup  
+**参数**:  
 * `<name>` - the name of the group
 
 Permanently deletes a group.
 
 ___
 #### `/lp listgroups`  
-**Permission**: luckperms.listgroups  
+**权限**: luckperms.listgroups  
 Displays a list of all current groups.
 
 ___
 #### `/lp createtrack`  
-**Permission**: luckperms.createtrack  
-**Arguments**:  
+**权限**: luckperms.createtrack  
+**参数**:  
 * `<name>` - the name of the track
 
 Creates a new track.
 
 ___
 #### `/lp deletetrack`  
-**Permission**: luckperms.deletetrack  
-**Arguments**:  
+**权限**: luckperms.deletetrack  
+**参数**:  
 * `<name>` - the name of the track
 
 Permanently deletes a track.
 
 ___
 #### `/lp listtracks`  
-**Permission**: luckperms.listtracks  
+**权限**: luckperms.listtracks  
 Displays a list of all current tracks.
 
 ___
@@ -301,18 +302,18 @@ ___
 ### User   (/lp user \<user\> ...)
 ___
 #### `/lp user <user> info`  
-**Permission**: luckperms.user.info  
+**权限**: luckperms.user.info  
 Displays information about a user, including their username, primary group, parents, and current contexts.
 
 ___
 #### `/lp user <user> editor`  
-**Permission**: luckperms.user.editor  
+**权限**: luckperms.user.editor  
 Opens a web interface to edit permissions for the specified group. After changes are saved, a command will be given that you need to run for the changes to take effect.
 
 ___
 #### `/lp user <user> switchprimarygroup`  
-**Permission**: luckperms.user.switchprimarygroup  
-**Arguments**:  
+**权限**: luckperms.user.switchprimarygroup  
+**参数**:  
 * `<group>` - the group to switch to
 
 This command allows you to change a user's primary group. If they are not already a member of the specified group, they will be added to it. This should not be used as a replacement to the "parent set" command. Their existing primary group will not be removed as a parent. (a user can have multiple parent groups)
@@ -321,8 +322,8 @@ If `primary-group-calculation` is set to something other than "stored" in the Lu
 
 ___
 #### `/lp user <user> promote`  
-**Permission**: luckperms.user.promote  
-**Arguments**:  
+**权限**: luckperms.user.promote  
+**参数**:  
 * `<track>` - the track to promote along
 * `[context...]` - the contexts to promote in
 
@@ -330,8 +331,8 @@ This command will promote a user along a track. Firstly, the command will check 
 
 ___
 #### `/lp user <user> demote`  
-**Permission**: luckperms.user.demote  
-**Arguments**:  
+**权限**: luckperms.user.demote  
+**参数**:  
 * `<track>` - the track to demote along
 * `[context...]` - the contexts to demote in
 
@@ -339,13 +340,13 @@ This command will demote a user along a track. Firstly, the command will check t
 
 ___
 #### `/lp user <user> showtracks`  
-**Permission**: luckperms.user.showtracks  
+**权限**: luckperms.user.showtracks  
 Displays a list of all of the tracks a user is currently on.
 
 ___
 #### `/lp user <user> clear`  
-**Permission**: luckperms.user.clear  
-**Arguments**:  
+**权限**: luckperms.user.clear  
+**参数**:  
 * `[context...]` - the contexts to filter by
 
 Clears the user's permissions, parent groups and meta.
@@ -354,55 +355,55 @@ ___
 ### Group   (/lp group \<group\> ...)
 ___
 #### `/lp group <group> info`  
-**Permission**: luckperms.group.info  
+**权限**: luckperms.group.info  
 Displays information about a group.
 
 ___
 #### `/lp group <group> editor`  
-**Permission**: luckperms.group.editor  
+**权限**: luckperms.group.editor  
 Opens a web interface to edit permissions for the specified group. After changes are saved, a command will be given that you need to run for the changes to take effect.
 
 ___
 #### `/lp group <group> listmembers`  
-**Permission**: luckperms.group.listmembers  
-**Arguments**:  
+**权限**: luckperms.group.listmembers  
+**参数**:  
 * `[page]` - the page to view
 
 Gets a list of the other users/groups which inherit directly from this group.
 
 ___
 #### `/lp group <group> setweight`  
-**Permission**: luckperms.group.setweight  
-**Arguments**:  
+**权限**: luckperms.group.setweight  
+**参数**:  
 * `<weight>` - the weight to set
 
 Sets the groups weight value, which determines the order in which groups will be considered when accumulating a users permissions. Higher value = higher weight.
 
 ___
 #### `/lp group <group> showtracks`  
-**Permission**: luckperms.group.showtracks  
+**权限**: luckperms.group.showtracks  
 Displays a list of all of the tracks a group is currently on.
 
 ___
 #### `/lp group <group> clear`  
-**Permission**: luckperms.group.clear  
-**Arguments**:  
+**权限**: luckperms.group.clear  
+**参数**:  
 * `[context...]` - the contexts to filter by
 
 Clears the group's permissions, parent groups and meta.
 
 ___
 #### `/lp group <group> rename`  
-**Permission**: luckperms.group.rename  
-**Arguments**:  
+**权限**: luckperms.group.rename  
+**参数**:  
 * `<new name>` - the new name for the group
 
 Changes a group's name. Note that any members of this group will not know about the change, and will still point to the old group name. If you wish to update this, you'll need to use the bulk change feature to update the existing entries.
 
 ___
 #### `/lp group <group> clone`  
-**Permission**: luckperms.group.clone  
-**Arguments**:  
+**权限**: luckperms.group.clone  
+**参数**:  
 * `<new name>` - the name of the clone
 
 Makes an exact copy of the group under a different name.
@@ -411,13 +412,13 @@ ___
 ### Permission   (/lp user \<user\> permission ... | /lp group \<group\> permission ...)
 ___
 #### `/lp user/group <user|group> permission info`  
-**Permission**: luckperms.user.permission.info or luckperms.group.permission.info  
+**权限**: luckperms.user.permission.info or luckperms.group.permission.info  
 Displays a list of the permission nodes a user/group has.
 
 ___
 #### `/lp user/group <user|group> permission set`  
-**Permission**: luckperms.user.permission.set or luckperms.group.permission.set  
-**Arguments**:  
+**权限**: luckperms.user.permission.set or luckperms.group.permission.set  
+**参数**:  
 * `<node>` - the permission node to set
 * `<true|false>` - the value to set the permission to
 * `[context...]` - the contexts to set the permission in
@@ -426,8 +427,8 @@ Sets (or gives) a permission for a user/group. Providing a value of "false" will
 
 ___
 #### `/lp user/group <user|group> permission unset`  
-**Permission**: luckperms.user.permission.unset or luckperms.group.permission.unset  
-**Arguments**:  
+**权限**: luckperms.user.permission.unset or luckperms.group.permission.unset  
+**参数**:  
 * `<node>` - the permission node to unset
 * `[context...]` - the contexts to unset the permission in
 
@@ -435,8 +436,8 @@ Unsets (or removes) a permission for a user/group.
 
 ___
 #### `/lp user/group <user|group> permission settemp`  
-**Permission**: luckperms.user.permission.settemp or luckperms.group.permission.settemp  
-**Arguments**:  
+**权限**: luckperms.user.permission.settemp or luckperms.group.permission.settemp  
+**参数**:  
 * `<node>` - the permission node to set
 * `<true|false>` - the value to set the permission to
 * `<duration>` - the duration until the permission will expire
@@ -446,8 +447,8 @@ Sets a permission temporarily for a user/group. Providing a value of "false" wil
 
 ___
 #### `/lp user/group <user|group> permission unsettemp`  
-**Permission**: luckperms.user.permission.unsettemp or luckperms.group.permission.unsettemp  
-**Arguments**:  
+**权限**: luckperms.user.permission.unsettemp or luckperms.group.permission.unsettemp  
+**参数**:  
 * `<node>` - the permission node to unset
 * `[context...]` - the contexts to unset the permission in
 
@@ -455,8 +456,8 @@ Unsets a temporary permission for a user/group.
 
 ___
 #### `/lp user/group <user|group> permission check`  
-**Permission**: luckperms.user.permission.check or luckperms.group.permission.check  
-**Arguments**:  
+**权限**: luckperms.user.permission.check or luckperms.group.permission.check  
+**参数**:  
 * `<node>` - the permission node to check for
 * `[context...]` - the contexts to check for the permission in
 
@@ -464,8 +465,8 @@ Checks to see if a user/group has a certain permission.
 
 ___
 #### `/lp user/group <user|group> permission checkinherits`  
-**Permission**: luckperms.user.permission.checkinherits or luckperms.group.permission.checkinherits  
-**Arguments**:  
+**权限**: luckperms.user.permission.checkinherits or luckperms.group.permission.checkinherits  
+**参数**:  
 * `<node>` - the permission node to check for
 * `[context...]` - the contexts to check for the permission in
 
@@ -476,13 +477,13 @@ ___
 ### Parent   (/lp user \<user\> parent ... | /lp group \<group\> parent ...)
 ___
 #### `/lp user/group <user|group> parent info`  
-**Permission**: luckperms.user.parent.info or luckperms.group.parent.info  
+**权限**: luckperms.user.parent.info or luckperms.group.parent.info  
 Displays a list of a user/group's parent groups. (groups they inherit from)
 
 ___
 #### `/lp user/group <user|group> parent set`  
-**Permission**: luckperms.user.parent.set or luckperms.group.parent.set  
-**Arguments**:  
+**权限**: luckperms.user.parent.set or luckperms.group.parent.set  
+**参数**:  
 * `<group>` - the group to set
 * `[context...]` - the contexts to set the group in
 
@@ -490,8 +491,8 @@ Sets a user/group's parent. Unlike the "parent add" command, this command will c
 
 ___
 #### `/lp user/group <user|group> parent add`  
-**Permission**: luckperms.user.parent.add or luckperms.group.parent.add  
-**Arguments**:  
+**权限**: luckperms.user.parent.add or luckperms.group.parent.add  
+**参数**:  
 * `<group>` - the group to add
 * `[context...]` - the contexts to add the group in
 
@@ -499,8 +500,8 @@ Adds a parent to a user/group. Unlike the "parent set" command, this command wil
 
 ___
 #### `/lp user/group <user|group> parent remove`  
-**Permission**: luckperms.user.parent.remove or luckperms.group.parent.remove  
-**Arguments**:  
+**权限**: luckperms.user.parent.remove or luckperms.group.parent.remove  
+**参数**:  
 * `<group>` - the group to remove
 * `[context...]` - the contexts to remove the group in
 
@@ -508,8 +509,8 @@ Removes a parent from the user/group.
 
 ___
 #### `/lp user/group <user|group> parent settrack`  
-**Permission**: luckperms.user.parent.settrack or luckperms.group.parent.settrack  
-**Arguments**:  
+**权限**: luckperms.user.parent.settrack or luckperms.group.parent.settrack  
+**参数**:  
 * `<track>` - the track to set on
 * `<group>` - the group to set to, or a number relating to the position of the group on the given track
 * `[context...]` - the contexts to set the group in
@@ -517,8 +518,8 @@ ___
 Sets a users/groups position on a given track. This behaves in the same way as the set command, except it only clears existing groups which are on the specified track. Other parent groups are not affected.
 ___
 #### `/lp user/group <user|group> parent addtemp`  
-**Permission**: luckperms.user.parent.addtemp or luckperms.group.parent.addtemp  
-**Arguments**:  
+**权限**: luckperms.user.parent.addtemp or luckperms.group.parent.addtemp  
+**参数**:  
 * `<group>` - the group to add
 * `<duration>` - the duration until the group will expire
 * `[context...]` - the contexts to add the group in
@@ -527,8 +528,8 @@ Adds a parent to a user/group temporarily. Duration should either be a time peri
 
 ___
 #### `/lp user/group <user|group> parent removetemp`  
-**Permission**: luckperms.user.parent.removetemp or luckperms.group.parent.removetemp  
-**Arguments**:  
+**权限**: luckperms.user.parent.removetemp or luckperms.group.parent.removetemp  
+**参数**:  
 * `<group>` - the group to remove
 * `[context...]` - the contexts to add remove group in
 
@@ -536,16 +537,16 @@ Removes a tempoary parent from the user/group.
 
 ___
 #### `/lp user/group <user|group> parent clear`  
-**Permission**: luckperms.user.parent.clear or luckperms.group.parent.clear  
-**Arguments**:  
+**权限**: luckperms.user.parent.clear or luckperms.group.parent.clear  
+**参数**:  
 * `[context...]` - the contexts to filter by
 
 Removes all parents.
 
 ___
 #### `/lp user/group <user|group> parent cleartrack`  
-**Permission**: luckperms.user.parent.cleartrack or luckperms.group.parent.cleartrack  
-**Arguments**:  
+**权限**: luckperms.user.parent.cleartrack or luckperms.group.parent.cleartrack  
+**参数**:  
 * `<track>` - the track to remove on
 * `[context...]` - the contexts to filter by
 
@@ -556,13 +557,13 @@ ___
 ### Meta   (/lp user \<user\> meta ... | /lp group \<group\> meta ...)
 ___
 #### `/lp user/group <user|group> meta info`  
-**Permission**: luckperms.user.meta.info or luckperms.group.meta.info  
+**权限**: luckperms.user.meta.info or luckperms.group.meta.info  
 Displays a list of a user/group's inherited meta (options), prefixes and suffixes.
 
 ___
 #### `/lp user/group <user|group> meta set`  
-**Permission**: luckperms.user.meta.set or luckperms.group.meta.set  
-**Arguments**:  
+**权限**: luckperms.user.meta.set or luckperms.group.meta.set  
+**参数**:  
 * `<key>` - the key to set
 * `<value>` - the value to set the key to
 * `[context...]` - the contexts to set the meta in
@@ -571,8 +572,8 @@ Sets a meta key value pair for a user/group. These values can be read and modifi
 
 ___
 #### `/lp user/group <user|group> meta unset`  
-**Permission**: luckperms.user.meta.unset or luckperms.group.meta.unset  
-**Arguments**:  
+**权限**: luckperms.user.meta.unset or luckperms.group.meta.unset  
+**参数**:  
 * `<key>` - the key to unset
 * `[context...]` - the contexts to unset the meta in
 
@@ -580,8 +581,8 @@ Unsets a meta key value pair for a user/group.
 
 ___
 #### `/lp user/group <user|group> meta settemp`  
-**Permission**: luckperms.user.meta.settemp or luckperms.group.meta.settemp  
-**Arguments**:  
+**权限**: luckperms.user.meta.settemp or luckperms.group.meta.settemp  
+**参数**:  
 * `<key>` - the key to set
 * `<value>` - the value to set the key to
 * `<duration>` - the duration until the meta will expire
@@ -591,8 +592,8 @@ Sets a temporary meta key value pair for a user/group. Duration should either be
 
 ___
 #### `/lp user/group <user|group> meta unsettemp`  
-**Permission**: luckperms.user.meta.unsettemp or luckperms.group.meta.unsettemp  
-**Arguments**:  
+**权限**: luckperms.user.meta.unsettemp or luckperms.group.meta.unsettemp  
+**参数**:  
 * `<key>` - the key to unset
 * `[context...]` - the contexts to unset the meta in
 
@@ -600,8 +601,8 @@ Unsets a temporary meta key value pair for a user/group.
 
 ___
 #### `/lp user/group <user|group> meta addprefix`  
-**Permission**: luckperms.user.meta.addprefix or luckperms.group.meta.addprefix  
-**Arguments**:  
+**权限**: luckperms.user.meta.addprefix or luckperms.group.meta.addprefix  
+**参数**:  
 * `<priority>` - the priority to add the prefix at
 * `<prefix>` - the actual prefix string
 * `[context...]` - the contexts to add the prefix in
@@ -610,8 +611,8 @@ Adds a prefix to a user/group. You can wrap the prefix in " " quotes to escape s
 
 ___
 #### `/lp user/group <user|group> meta addsuffix`  
-**Permission**: luckperms.user.meta.addsuffix or luckperms.group.meta.addsuffix  
-**Arguments**:  
+**权限**: luckperms.user.meta.addsuffix or luckperms.group.meta.addsuffix  
+**参数**:  
 * `<priority>` - the priority to add the suffix at
 * `<suffix>` - the actual suffix string
 * `[context...]` - the contexts to add the suffix in
@@ -620,8 +621,8 @@ Adds a suffix to a user/group. You can wrap the suffix in " " quotes to escape s
 
 ___
 #### `/lp user/group <user|group> meta removeprefix`  
-**Permission**: luckperms.user.meta.removeprefix or luckperms.group.meta.removeprefix  
-**Arguments**:  
+**权限**: luckperms.user.meta.removeprefix or luckperms.group.meta.removeprefix  
+**参数**:  
 * `<priority>` - the priority to remove the prefix at
 * `[prefix]` - the actual prefix string
 * `[context...]` - the contexts to remove the prefix in
@@ -630,8 +631,8 @@ Removes a prefix from a user/group. You can wrap the prefix in " " quotes to esc
 
 ___
 #### `/lp user/group <user|group> meta removesuffix`  
-**Permission**: luckperms.user.meta.removesuffix or luckperms.group.meta.removesuffix  
-**Arguments**:  
+**权限**: luckperms.user.meta.removesuffix or luckperms.group.meta.removesuffix  
+**参数**:  
 * `<priority>` - the priority to remove the suffix at
 * `[suffix]` - the actual suffix string
 * `[context...]` - the contexts to remove the suffix in
@@ -640,8 +641,8 @@ Removes a suffix from a user/group. You can wrap the suffix in " " quotes to esc
 
 ___
 #### `/lp user/group <user|group> meta addtempprefix`  
-**Permission**: luckperms.user.meta.addtempprefix or luckperms.group.meta.addtempprefix  
-**Arguments**:  
+**权限**: luckperms.user.meta.addtempprefix or luckperms.group.meta.addtempprefix  
+**参数**:  
 * `<priority>` - the priority to add the prefix at
 * `<prefix>` - the actual prefix string
 * `<duration>` - the duration until the prefix will expire
@@ -651,8 +652,8 @@ Adds a prefix to a user/group temporarily. You can wrap the prefix in " " quotes
 
 ___
 #### `/lp user/group <user|group> meta addtempsuffix`  
-**Permission**: luckperms.user.meta.addtempsuffix or luckperms.group.meta.addtempsuffix  
-**Arguments**:  
+**权限**: luckperms.user.meta.addtempsuffix or luckperms.group.meta.addtempsuffix  
+**参数**:  
 * `<priority>` - the priority to add the suffix at
 * `<suffix>` - the actual suffix string
 * `<duration>` - the duration until the suffix will expire
@@ -662,8 +663,8 @@ Adds a suffix to a user/group temporarily. You can wrap the suffix in " " quotes
 
 ___
 #### `/lp user/group <user|group> meta removetempprefix`  
-**Permission**: luckperms.user.meta.removetempprefix or luckperms.group.meta.removetempprefix  
-**Arguments**:  
+**权限**: luckperms.user.meta.removetempprefix or luckperms.group.meta.removetempprefix  
+**参数**:  
 * `<priority>` - the priority to remove the prefix at
 * `[prefix]` - the actual prefix string
 * `[context...]` - the contexts to remove the prefix in
@@ -672,8 +673,8 @@ Removes a tempoary prefix from a user/group. You can wrap the prefix in " " quot
 
 ___
 #### `/lp user/group <user|group> meta removetempsuffix`  
-**Permission**: luckperms.user.meta.removetempsuffix or luckperms.group.meta.removetempsuffix  
-**Arguments**:  
+**权限**: luckperms.user.meta.removetempsuffix or luckperms.group.meta.removetempsuffix  
+**参数**:  
 * `<priority>` - the priority to remove the suffix at
 * `[suffix]` - the actual suffix string
 * `[context...]` - the contexts to remove the suffix in
@@ -682,8 +683,8 @@ Removes a temporary suffix from a user/group. You can wrap the suffix in " " quo
 
 ___
 #### `/lp user/group <user|group> meta clear`  
-**Permission**: luckperms.user.meta.clear or luckperms.group.meta.clear  
-**Arguments**:  
+**权限**: luckperms.user.meta.clear or luckperms.group.meta.clear  
+**参数**:  
 * `[context...]` - the contexts to filter by
 
 Removes all meta/prefixes/suffixes.
@@ -693,21 +694,21 @@ ___
 ### Track   (/lp track \<track\> ...)
 ___
 #### `/lp track <track> info`  
-**Permission**: luckperms.track.info  
+**权限**: luckperms.track.info  
 Displays the groups in the track.
 
 ___
 #### `/lp track <track> append`  
-**Permission**: luckperms.track.info  
-**Arguments**:  
+**权限**: luckperms.track.info  
+**参数**:  
 * `<group>` - the group to add
 
 Adds a group onto the end of the track.
 
 ___
 #### `/lp track <track> insert`  
-**Permission**: luckperms.track.insert  
-**Arguments**:  
+**权限**: luckperms.track.insert  
+**参数**:  
 * `<group>` - the group to insert
 * `<position>` - the position to insert the group at
 
@@ -715,29 +716,29 @@ Inserts a group into a specific position within this track. A position of 1 woul
 
 ___
 #### `/lp track <track> remove`  
-**Permission**: luckperms.track.remove  
-**Arguments**:  
+**权限**: luckperms.track.remove  
+**参数**:  
 * `<group>` - the group to remove
 
 Removes a group from the track.
 
 ___
 #### `/lp track <track> clear`  
-**Permission**: luckperms.track.clear  
+**权限**: luckperms.track.clear  
 Removes all groups from the track.
 
 ___
 #### `/lp track <track> rename`  
-**Permission**: luckperms.track.rename  
-**Arguments**:  
+**权限**: luckperms.track.rename  
+**参数**:  
 * `<new name>` - the new name for the track
 
 Changes a track's name.
 
 ___
 #### `/lp track <track> clone`  
-**Permission**: luckperms.track.clone  
-**Arguments**:  
+**权限**: luckperms.track.clone  
+**参数**:  
 * `<new name>` - the name of the clone
 
 Makes an exact copy of the track under a different name.
@@ -747,8 +748,8 @@ ___
 ### Log   (/lp log ...)
 ___
 #### `/lp log recent`  
-**Permission**: luckperms.log.recent  
-**Arguments**:  
+**权限**: luckperms.log.recent  
+**参数**:  
 * `[user]` - the name/uuid of the user to filter by
 * `[page]` - the page number to view
 
@@ -756,8 +757,8 @@ Shows a list of recent actions.
 
 ___
 #### `/lp log search`  
-**Permission**: luckperms.log.search  
-**Arguments**:  
+**权限**: luckperms.log.search  
+**参数**:  
 * `<query>` - the query to search for
 * `[page]` - the page number to view
 
@@ -765,24 +766,24 @@ Searches for log entries matching the given query.
 
 ___
 #### `/lp log notify`  
-**Permission**: luckperms.log.notify  
-**Arguments**:  
+**权限**: luckperms.log.notify  
+**参数**:  
 * `[on|off]` - whether to enable or disable
 
 Toggles log notifications for the sender executing the command.
 
 ___
 #### `/lp log export`  
-**Permission**: luckperms.log.export  
-**Arguments**:  
+**权限**: luckperms.log.export  
+**参数**:  
 * `<file>` - the file to export to
 
 Exports the log to a list of commands, recognisable by the "/lp import" command. This feature should rarely be used, and use of "/lp export" is reccomended instead.
 
 ___
 #### `/lp log userhistory`  
-**Permission**: luckperms.log.userhistory  
-**Arguments**:  
+**权限**: luckperms.log.userhistory  
+**参数**:  
 * `<user>` - the user to search for
 * `[page]` - the page number to view
 
@@ -790,8 +791,8 @@ Searches for log entries acting upon the given user.
 
 ___
 #### `/lp log grouphistory`  
-**Permission**: luckperms.log.grouphistory  
-**Arguments**:  
+**权限**: luckperms.log.grouphistory  
+**参数**:  
 * `<group>` - the group to search for
 * `[page]` - the page number to view
 
@@ -799,8 +800,8 @@ Searches for log entries acting upon the given group.
 
 ___
 #### `/lp log trackhistory`  
-**Permission**: luckperms.log.trackhistory  
-**Arguments**:  
+**权限**: luckperms.log.trackhistory  
+**参数**:  
 * `<track>` - the track to search for
 * `[page]` - the page number to view
 
@@ -810,7 +811,7 @@ ___
 
 # Command Permissions
 
-**Note**: You can use wildcards to grant users access to a selection of commands.
+**注意**: You can use wildcards to grant users access to a selection of commands.
 * **All commands** - luckperms.*
 * **All user commands** - luckperms.user.*
 * **All group commands** - luckperms.group.*

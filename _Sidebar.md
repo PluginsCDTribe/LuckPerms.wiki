@@ -6,7 +6,7 @@
 * [**选择存储类型**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Choosing-a-Storage-type)
 * [**使用教程**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Usage)
 * [**配置文件**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Configuration)
-* [**Command Usage**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Command-Usage)
+* [**命令使用**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Command-Usage)
 * [**从其他插件迁移**](https://github.com/PluginsCDTribe/LuckPerms/wiki/Migration)
 * [**GM&PEX对应等效指令**](https://github.com/PluginsCDTribe/LuckPerms/wiki/GM-&-PEX-Command-Equivalents)
 * [**常见问题**](https://github.com/PluginsCDTribe/LuckPerms/wiki/FAQ)
