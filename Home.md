@@ -2,6 +2,8 @@
 
 欢迎来到 LuckPerms wiki。这里你将会找到本插件的完整的使用文档，包括了安装、设置、配置和如何高效的使用 LuckPerms。
 
+Gitbook 链接 <https://izzelaliz.gitbooks.io/luckperms-wiki/>
+
 ### 从何开始?
 如果您从未使用过任意权限插件，我推荐你从头开始看。
 
