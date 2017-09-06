@@ -20,6 +20,10 @@
 * 在 SpigotMC 和 Sponge 论坛我是 "Luck"
 * 在[GitHub](https://github.com/lucko/LuckPerms/issues)提交一个 issue (如果你要提交一个BUG，这是最好的方式)
 
+### 其他翻译
+此Wiki的翻译版本可以在这里找到。
+[English](https://github.com/lucko/LuckPerms/wiki)
+
 ### 一些有用的链接
 * [**开发构建**](https://ci.lucko.me/job/LuckPerms)
 * [**Javadocs**](https://luckperms.lucko.me/javadocs/)
