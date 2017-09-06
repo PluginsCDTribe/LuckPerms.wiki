@@ -22,6 +22,7 @@
 
 ### 其他翻译
 此Wiki的翻译版本可以在这里找到。
+
 [English](https://github.com/lucko/LuckPerms/wiki)
 
 ### 一些有用的链接
