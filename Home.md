@@ -3,6 +3,7 @@
 欢迎来到 LuckPerms wiki。这里你将会找到本插件的完整的使用文档，包括了安装、设置、配置和如何高效的使用 LuckPerms。
 
 **此页面不再更新，查看更新请访问 <https://pluginscdtribe.github.io/wiki/luckperms/>**
+
 **This page will no longer recieve any update, we had moved the page to <https://pluginscdtribe.github.io/wiki/luckperms/>, sorry for the inconvenience.**
 
 ### 从何开始?
